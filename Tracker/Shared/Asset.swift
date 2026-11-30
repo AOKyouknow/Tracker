@@ -25,6 +25,9 @@ enum Asset {
         static let plus = UIImage(resource: .plus)
     }
     
+    enum UserDefaultsKeys {
+        static let hasSeenOnboarding = "hasSeenOnboarding"
+    }
     
     static let emojiArray: [String] = [
         "🙂", "😻", "🌺", "🐶", "❤️", "😱",
