@@ -16,7 +16,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
     //MARK: - Properties
     
     weak var delegate: NewHabitViewControllerDelegate?
-    
+    private var selectedCategory: String?
     private var savedDays: Set<WeekDay> = []
     private var selectedEmoji: String?
     private var selectedColor: UIColor?
@@ -212,6 +212,17 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         self.present(vc, animated: true)
     }
     
+    private func goToCategoriesScreen() {
+        let viewModel = CategoriesViewModel(selectedCategoryTitle: selectedCategory)
+        viewModel.onCategorySelected = { [weak self] categoryTitle in
+            guard let self = self else { return }
+            self.selectedCategory = categoryTitle
+            self.tableView.reloadData()
+        }
+        let categoriesVC = CategoriesViewController(viewModel: viewModel)
+        present(categoriesVC, animated: true)
+    }
+    
     func didSelectDays(_ days: Set<WeekDay>) {
         self.savedDays = days
         tableView.reloadData()
@@ -273,6 +284,7 @@ extension NewHabitViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if indexPath.row == 0 {
             print("Категория")
+            goToCategoriesScreen()
         } else {
             print("Расписание")
             goToSheduleViewController()
@@ -315,7 +327,7 @@ extension NewHabitViewController: UITableViewDataSource {
         
         if indexPath.row == 0 {
             configuration.text = "Категория"
-            configuration.secondaryText = "Важное"
+            configuration.secondaryText = selectedCategory // !!!!!
         } else {
             configuration.text = "Расписание"
             if savedDays.isEmpty {
