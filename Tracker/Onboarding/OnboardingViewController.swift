@@ -11,8 +11,6 @@ class OnboardingViewController: UIPageViewController {
     
     var onFinishOnboarding: (() -> Void)?
     
-    
-    
     private lazy var button: UIButton = {
         var config = UIButton.Configuration.filled()
         config.baseBackgroundColor = UIColor(resource: .blackTracker)
@@ -20,8 +18,6 @@ class OnboardingViewController: UIPageViewController {
         var attribute = AttributeContainer()
         attribute.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         config.attributedTitle = AttributedString("Вот это технологии!", attributes: attribute)
-        
-        
         
         let button = UIButton(configuration: config)
         button.layer.cornerRadius = 16

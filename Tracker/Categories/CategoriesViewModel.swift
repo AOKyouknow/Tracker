@@ -27,7 +27,7 @@ final class CategoriesViewModel {
     private(set) var selectedCategoryTitle: String?
     
     
-        //MARK: - INIT
+    //MARK: - Init
     init(
         categoryStore: TrackerCategoryStore = TrackerCategoryStore(),
         selectedCategoryTitle: String? = nil
@@ -53,30 +53,30 @@ final class CategoriesViewModel {
     }
     
     func selectCategory(at index: Int) {
-           guard index < categories.count else { return }
-            
-            let title = categories[index].title
-            
-           selectedCategoryTitle = title
-            
-           onCategoriesUpdated?()
-            
-           onCategorySelected?(title)
-        }
+        guard index < categories.count else { return }
         
-       func isCategorySelected(at index: Int) -> Bool {
-            guard index < categories.count else { return false }
-            return categories[index].title == selectedCategoryTitle
-        }
-    }
-
-    // MARK: - TrackerCategoryStoreDelegate
-
-    extension CategoriesViewModel: TrackerCategoryStoreDelegate {
-       func categoryStoreDidUpdate() {
-            categories = categoryStore.categories
-        }
+        let title = categories[index].title
+        
+        selectedCategoryTitle = title
+        
+        onCategoriesUpdated?()
+        
+        onCategorySelected?(title)
     }
     
-    
+    func isCategorySelected(at index: Int) -> Bool {
+        guard index < categories.count else { return false }
+        return categories[index].title == selectedCategoryTitle
+    }
+}
+
+// MARK: - TrackerCategoryStoreDelegate
+
+extension CategoriesViewModel: TrackerCategoryStoreDelegate {
+    func categoryStoreDidUpdate() {
+        categories = categoryStore.categories
+    }
+}
+
+
 

@@ -10,7 +10,6 @@ import UIKit
 final class NewCategoryViewController: UIViewController {
     
     // MARK: - Properties
-    // Замыкание, через которое мы вернем введенное имя на экран списка категорий
     var onCategoryCreated: ((String) -> Void)?
     
     // MARK: - UI Elements
@@ -26,20 +25,17 @@ final class NewCategoryViewController: UIViewController {
     private lazy var textField: UITextField = {
         let field = UITextField()
         field.placeholder = "Введите название категории"
-        field.backgroundColor = UIColor(red: 230/255, green: 232/255, blue: 235/255, alpha: 0.3)
+        field.backgroundColor = UIColor(resource: .backgroundGray).withAlphaComponent(0.3)
         field.layer.cornerRadius = 16
         field.font = .systemFont(ofSize: 17, weight: .regular)
-        field.clearButtonMode = .whileEditing // Крестик для очистки текста справа
+        field.clearButtonMode = .whileEditing
         
-        // Подводный камень №6: У стандартного UITextField текст прилипает к левому краю.
-        // Чтобы сделать отступ 16pt как в Figma, добавляем пустую невидимую вьюху слева.
         let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 75))
         field.leftView = paddingView
         field.leftViewMode = .always
         
-        // Подписываемся на каждое изменение текста (нажатие клавиши или нажатие на крестик очистки)
         field.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
-        field.delegate = self // Чтобы закрывать клавиатуру по кнопке Return
+        field.delegate = self
         field.translatesAutoresizingMaskIntoConstraints = false
         return field
     }()
@@ -49,9 +45,9 @@ final class NewCategoryViewController: UIViewController {
         button.setTitle("Готово", for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
-        button.backgroundColor = UIColor(red: 174/255, green: 175/255, blue: 180/255, alpha: 1) // #AEAFB4 (неактивная)
+        button.backgroundColor = UIColor(resource: .grayTracker)
         button.layer.cornerRadius = 16
-        button.isEnabled = false // По умолчанию кнопка заблокирована (макет 11)
+        button.isEnabled = false
         button.addTarget(self, action: #selector(didTapDone), for: .touchUpInside)
         button.translatesAutoresizingMaskIntoConstraints = false
         return button
@@ -66,17 +62,13 @@ final class NewCategoryViewController: UIViewController {
     
     // MARK: - Actions
     @objc private func textFieldDidChange() {
-        // Подводный камень №7 (Ввод одних пробелов):
-        // Если пользователь нажмет пробел 3 раза, `text.isEmpty` вернет false, и кнопка станет активной,
-        // хотя названия по сути нет. `.trimmingCharacters(in: .whitespacesAndNewlines)` отрезает
-        // пробелы по краям и защищает от пустых категорий.
         let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let isValid = !text.isEmpty
         
         doneButton.isEnabled = isValid
         doneButton.backgroundColor = isValid
-            ? UIColor(red: 26/255, green: 27/255, blue: 34/255, alpha: 1)   // #1A1B22 (активная, макет 12)
-            : UIColor(red: 174/255, green: 175/255, blue: 180/255, alpha: 1) // #AEAFB4 (неактивная, макет 11)
+        ? UIColor(resource: .blackTracker)
+        : UIColor(resource: .grayTracker)
     }
     
     @objc private func didTapDone() {
@@ -110,7 +102,6 @@ final class NewCategoryViewController: UIViewController {
 
 // MARK: - UITextFieldDelegate
 extension NewCategoryViewController: UITextFieldDelegate {
-    // Хороший тон в iOS: убирать клавиатуру при нажатии на "Return" / "Готово" на клавиатуре
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true

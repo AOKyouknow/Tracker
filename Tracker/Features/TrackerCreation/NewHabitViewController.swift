@@ -268,7 +268,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
             schedule: finalSchedule
         )
         
-        delegate?.didCreateTracker(newTracker, toCategory: "Домашний уют")
+        delegate?.didCreateTracker(newTracker, toCategory: selectedCategory ?? "Без категории")
         dismiss(animated: true)
     }
     

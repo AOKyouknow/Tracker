@@ -10,7 +10,6 @@ import UIKit
 final class CategoriesViewController: UIViewController {
     
     // MARK: - Properties
-    // Контроллер владеет своей ViewModel. Без неё он не может существовать.
     private let viewModel: CategoriesViewModel
     
     // MARK: - UI Elements
@@ -27,9 +26,6 @@ final class CategoriesViewController: UIViewController {
         let table = UITableView()
         table.register(UITableViewCell.self, forCellReuseIdentifier: "CategoryCell")
         table.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
-        // Подводный камень №2: Если задать cornerRadius всей таблице, при большом списке
-        // скролл будет обрезаться по углам. Но в макетах практикума скругление делают ячейкам
-        // (верхней и нижней), а сама таблица прозрачная.
         table.backgroundColor = .clear
         table.tableFooterView = UIView()
         table.dataSource = self
@@ -39,14 +35,25 @@ final class CategoriesViewController: UIViewController {
     }()
     
     private lazy var placeholderStackView: UIStackView = {
-        let imageView = UIImageView(image: UIImage(named: "star_placeholder")) // Убедись, что имя ассета совпадает!
+        let imageView = UIImageView(image: UIImage(resource: .trackersEmptyLogo))
         imageView.contentMode = .scaleAspectFit
         
         let label = UILabel()
-        label.text = "Привычки и события можно\nобъединить по смыслу"
-        label.font = .systemFont(ofSize: 12, weight: .medium)
-        label.textAlignment = .center
         label.numberOfLines = 2
+        
+        let paragraphStyle = NSMutableParagraphStyle()
+        paragraphStyle.minimumLineHeight = 18
+        paragraphStyle.maximumLineHeight = 18
+        paragraphStyle.alignment = .center
+        
+        label.attributedText = NSAttributedString(
+            string: "Привычки и события можно\nобъединить по смыслу",
+            attributes: [
+                .font: UIFont.systemFont(ofSize: 12, weight: .medium),
+                .foregroundColor: UIColor.blackTracker,
+                .paragraphStyle: paragraphStyle
+            ]
+        )
         
         let stack = UIStackView(arrangedSubviews: [imageView, label])
         stack.axis = .vertical
@@ -61,7 +68,7 @@ final class CategoriesViewController: UIViewController {
         button.setTitle("Добавить категорию", for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
-        button.backgroundColor = UIColor(red: 26/255, green: 27/255, blue: 34/255, alpha: 1) // #1A1B22
+        button.backgroundColor = UIColor(resource: .blackTracker)
         button.layer.cornerRadius = 16
         button.addTarget(self, action: #selector(didTapAddCategory), for: .touchUpInside)
         button.translatesAutoresizingMaskIntoConstraints = false
@@ -69,7 +76,6 @@ final class CategoriesViewController: UIViewController {
     }()
     
     // MARK: - Init
-    // Мы убираем стандартный init() и заставляем передавать viewModel снаружи.
     init(viewModel: CategoriesViewModel) {
         self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
@@ -85,21 +91,12 @@ final class CategoriesViewController: UIViewController {
         view.backgroundColor = .systemBackground
         setupUI()
         
-        // Подводный камень №3 (Порядок вызовов!):
-        // СНАЧАЛА подписываемся на обновления (bindViewModel), и ТОЛЬКО ПОТОМ запрашиваем данные (loadCategories).
-        // Если сделать наоборот, данные загрузятся, замыкание выстрелит в пустоту (оно еще nil),
-        // и экран останется пустым при первом открытии.
         bindViewModel()
         viewModel.loadCategories()
     }
     
     // MARK: - Binding
     private func bindViewModel() {
-        // Подводный камень №4 (Retain Cycle / Утечка памяти):
-        // ViewController держит сильную ссылку на viewModel.
-        // viewModel держит замыкание onCategoriesUpdated.
-        // Если внутри замыкания написать `self` без `[weak self]`, замыкание захватит ViewController,
-        // и они будут держать друг друга вечно. Экран никогда не выгрузится из памяти!
         viewModel.onCategoriesUpdated = { [weak self] in
             guard let self else { return }
             self.updateUIState()
@@ -108,7 +105,6 @@ final class CategoriesViewController: UIViewController {
     }
     
     private func updateUIState() {
-        // Контроллер просто спрашивает состояние у ViewModel
         let isEmpty = viewModel.categories.isEmpty
         placeholderStackView.isHidden = !isEmpty
         tableView.isHidden = isEmpty
@@ -118,8 +114,6 @@ final class CategoriesViewController: UIViewController {
     @objc private func didTapAddCategory() {
         let newCategoryVC = NewCategoryViewController()
         
-        // Когда пользователь введет название на следующем экране и нажмет «Готово»,
-        // мы просто передаем эту строку в нашу ViewModel.
         newCategoryVC.onCategoryCreated = { [weak self] title in
             self?.viewModel.addCategory(title: title)
         }
@@ -165,32 +159,23 @@ extension CategoriesViewController: UITableViewDataSource {
         
         cell.textLabel?.text = category.title
         cell.textLabel?.font = .systemFont(ofSize: 17, weight: .regular)
-        cell.backgroundColor = UIColor(red: 230/255, green: 232/255, blue: 235/255, alpha: 0.3)
+        cell.backgroundColor = UIColor(resource: .backgroundGray).withAlphaComponent(0.3)
         cell.selectionStyle = .none
         
-        // Подводный камень №5 (Переиспользование ячеек / Reusable Cells):
-        // Таблица переиспользует ячейки при скролле. Если ячейка раньше была первой (со скругленным верхом),
-        // а потом стала центральной, её скругления останутся, если их явно не сбросить!
-        // Поэтому мы пересчитываем maskedCorners для КАЖДОЙ ячейки при каждом вызове cellForRowAt.
         let totalRows = viewModel.categories.count
         cell.layer.masksToBounds = true
         cell.layer.cornerRadius = 16
         
         if totalRows == 1 {
-            // Если элемент всего один — скругляем все 4 угла
             cell.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMaxYCorner]
         } else if indexPath.row == 0 {
-            // Первая ячейка — только верхние углы
             cell.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
         } else if indexPath.row == totalRows - 1 {
-            // Последняя ячейка — только нижние углы
             cell.layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
         } else {
-            // Ячейки посередине — без скруглений
             cell.layer.cornerRadius = 0
         }
         
-        // Спрашиваем у ViewModel, нужно ли ставить галочку
         cell.accessoryType = viewModel.isCategorySelected(at: indexPath.row) ? .checkmark : .none
         
         return cell
@@ -200,13 +185,11 @@ extension CategoriesViewController: UITableViewDataSource {
 // MARK: - UITableViewDelegate
 extension CategoriesViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        75 // Высота ячейки строго по макету Figma
+        75
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        // Сообщаем ViewModel о выборе. ViewModel сама обновит состояние и дернет onCategorySelected.
         viewModel.selectCategory(at: indexPath.row)
-        // Закрываем экран выбора категории и возвращаемся на экран создания привычки
         dismiss(animated: true)
     }
 }
