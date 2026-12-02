@@ -7,27 +7,34 @@
 
 import Foundation
 
+struct CategoryCellViewModel {
+    let title: String
+    let isSelected: Bool
+    let isFirst: Bool
+    let isLast: Bool
+}
+
 final class CategoriesViewModel {
     
-    //MARK: - Bindings
+    // MARK: - Bindings
     
     var onCategoriesUpdated: (() -> Void)?
     var onCategorySelected: ((String) -> Void)?
     
     
-    //MARK: - Properties
+    // MARK: - Properties
     private let categoryStore: TrackerCategoryStore
     
-    private(set) var categories: [TrackerCategory] = [] {
+    private var categories: [TrackerCategory] = [] {
         didSet {
             onCategoriesUpdated?()
         }
     }
     
-    private(set) var selectedCategoryTitle: String?
+    private var selectedCategoryTitle: String?
     
     
-    //MARK: - Init
+    // MARK: - Init
     init(
         categoryStore: TrackerCategoryStore = TrackerCategoryStore(),
         selectedCategoryTitle: String? = nil
@@ -38,7 +45,7 @@ final class CategoriesViewModel {
         self.categoryStore.delegate = self
     }
     
-    //MARK: - Public Methods
+    // MARK: - Public Methods
     
     func loadCategories() {
         categories = categoryStore.categories
@@ -56,17 +63,33 @@ final class CategoriesViewModel {
         guard index < categories.count else { return }
         
         let title = categories[index].title
-        
         selectedCategoryTitle = title
-        
         onCategoriesUpdated?()
-        
         onCategorySelected?(title)
     }
     
-    func isCategorySelected(at index: Int) -> Bool {
-        guard index < categories.count else { return false }
-        return categories[index].title == selectedCategoryTitle
+   func cellViewModel(at index: Int) -> CategoryCellViewModel? {
+        guard index < categories.count else { return nil }
+        
+        let title = categories[index].title
+        let isSelected = (title == selectedCategoryTitle)
+        let isFirst = (index == 0)
+        let isLast = (index == categories.count - 1)
+        
+        return CategoryCellViewModel(
+            title: title,
+            isSelected: isSelected,
+            isFirst: isFirst,
+            isLast: isLast
+        )
+    }
+    
+   var numberOfCategories: Int {
+        categories.count
+    }
+    
+    var isCategoriesEmpty: Bool {
+        categories.isEmpty
     }
 }
 
@@ -77,6 +100,3 @@ extension CategoriesViewModel: TrackerCategoryStoreDelegate {
         categories = categoryStore.categories
     }
 }
-
-
-

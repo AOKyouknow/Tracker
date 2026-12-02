@@ -107,6 +107,3 @@ extension NewCategoryViewController: UITextFieldDelegate {
         return true
     }
 }
-
-
-

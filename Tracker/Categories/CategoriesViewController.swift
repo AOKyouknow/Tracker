@@ -24,7 +24,7 @@ final class CategoriesViewController: UIViewController {
     
     private lazy var tableView: UITableView = {
         let table = UITableView()
-        table.register(UITableViewCell.self, forCellReuseIdentifier: "CategoryCell")
+        table.register(CategoryCell.self, forCellReuseIdentifier: CategoryCell.reuseIdentifier)
         table.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
         table.backgroundColor = .clear
         table.tableFooterView = UIView()
@@ -105,7 +105,7 @@ final class CategoriesViewController: UIViewController {
     }
     
     private func updateUIState() {
-        let isEmpty = viewModel.categories.isEmpty
+        let isEmpty = viewModel.isCategoriesEmpty
         placeholderStackView.isHidden = !isEmpty
         tableView.isHidden = isEmpty
     }
@@ -150,33 +150,18 @@ final class CategoriesViewController: UIViewController {
 // MARK: - UITableViewDataSource
 extension CategoriesViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        viewModel.categories.count
+        viewModel.numberOfCategories
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "CategoryCell", for: indexPath)
-        let category = viewModel.categories[indexPath.row]
-        
-        cell.textLabel?.text = category.title
-        cell.textLabel?.font = .systemFont(ofSize: 17, weight: .regular)
-        cell.backgroundColor = UIColor(resource: .backgroundGray).withAlphaComponent(0.3)
-        cell.selectionStyle = .none
-        
-        let totalRows = viewModel.categories.count
-        cell.layer.masksToBounds = true
-        cell.layer.cornerRadius = 16
-        
-        if totalRows == 1 {
-            cell.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMaxYCorner]
-        } else if indexPath.row == 0 {
-            cell.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
-        } else if indexPath.row == totalRows - 1 {
-            cell.layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
-        } else {
-            cell.layer.cornerRadius = 0
+        guard
+            let cell = tableView.dequeueReusableCell(withIdentifier: CategoryCell.reuseIdentifier, for: indexPath) as? CategoryCell,
+            let cellViewModel = viewModel.cellViewModel(at: indexPath.row)
+        else {
+            return UITableViewCell()
         }
         
-        cell.accessoryType = viewModel.isCategorySelected(at: indexPath.row) ? .checkmark : .none
+        cell.configure(with: cellViewModel)
         
         return cell
     }
