@@ -33,7 +33,7 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     
     private var titleOfTab: UILabel = {
         let titleOfTab = UILabel()
-        titleOfTab.text = "Трекеры"
+        titleOfTab.text = NSLocalizedString("trackers.titleOfTab", comment: "")
         titleOfTab.font = UIFont.systemFont(ofSize: CGFloat(Asset.Font.sizeOfTitle), weight: .bold)
         titleOfTab.translatesAutoresizingMaskIntoConstraints = false
         
@@ -49,7 +49,7 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     let titleForTrackersEmptyLogo: UILabel = {
         let titleForTrackersEmptyLogo = UILabel()
         titleForTrackersEmptyLogo.font = UIFont.systemFont(ofSize: 12, weight: .medium)
-        titleForTrackersEmptyLogo.text = "Что будем отслеживать?"
+        titleForTrackersEmptyLogo.text = NSLocalizedString("trackers.titleForTrackersEmptyLogo", comment: "")
         titleForTrackersEmptyLogo.translatesAutoresizingMaskIntoConstraints = false
         return titleForTrackersEmptyLogo
     }()
@@ -130,7 +130,7 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         let datePickerBarButtonItem = UIBarButtonItem(customView: datePicker)
         navigationItem.rightBarButtonItem = datePickerBarButtonItem
         
-        title = "Трекеры"
+        title = NSLocalizedString("trackers.titleOfTab", comment: "")
         
         if let navigationBar = navigationController?.navigationBar {
             navigationBar.prefersLargeTitles = true
@@ -142,7 +142,7 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
             navigationBar.largeTitleTextAttributes = attributes
         }
         
-        searchController.searchBar.placeholder = "Поиск"
+        searchController.searchBar.placeholder = NSLocalizedString("trackers.searchController.placeholder", comment: "")
         
         view.addSubview(emptyLogoTextStackView)
         view.addSubview(collectionView)

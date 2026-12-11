@@ -16,7 +16,7 @@ final class ScheduleViewController: UIViewController {
     // MARK: - UI Elements
     private lazy var titleLabel: UILabel = {
         let title = UILabel()
-        title.text = "Расписание"
+        title.text = NSLocalizedString("newHabit.table.schedule", comment: "")
         title.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         
         title.translatesAutoresizingMaskIntoConstraints = false
@@ -43,7 +43,8 @@ final class ScheduleViewController: UIViewController {
         
         var attributes = AttributeContainer()
         attributes.font = UIFont.systemFont(ofSize: 16, weight: .medium)
-        configuration.attributedTitle = AttributedString("Готово", attributes: attributes)
+        let readyText = NSLocalizedString("newCategory.doneButton", comment: "")
+        configuration.attributedTitle = AttributedString(readyText, attributes: attributes)
         button.addTarget(self, action: #selector(readyDidTapped), for: .touchUpInside)
         
         button.configuration = configuration
@@ -110,7 +111,7 @@ extension ScheduleViewController: UITableViewDataSource {
         backConfig.backgroundColor = .backgroundGray.withAlphaComponent(0.3)
         
         var configuration = cell.defaultContentConfiguration()
-        configuration.text = currentDay.rawValue
+        configuration.text = currentDay.localizedName
         configuration.textProperties.color = .blackTracker
         configuration.textProperties.font = UIFont.systemFont(ofSize: 17, weight: .regular)
         cell.contentConfiguration = configuration

@@ -25,7 +25,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
     
     private lazy var titleLabel: UILabel = {
         let title = UILabel()
-        title.text = "Новая привычка"
+        title.text = NSLocalizedString("newHabit.titleLabel", comment: "")
         title.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         
         title.translatesAutoresizingMaskIntoConstraints = false
@@ -34,7 +34,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
     
     private lazy var textField: UITextField = {
         let textField = UITextField()
-        textField.placeholder = "Введите название трекера"
+        textField.placeholder = NSLocalizedString("newHabit.textField.placeholder", comment: "")
         textField.layer.cornerRadius = 16
         textField.borderStyle = .none
         textField.backgroundColor = .backgroundGray.withAlphaComponent(0.3)
@@ -62,7 +62,8 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         var configuration = UIButton.Configuration.plain()
         var attributeContainer = AttributeContainer()
         attributeContainer.font = UIFont.systemFont(ofSize: 16, weight: .medium)
-        configuration.attributedTitle = AttributedString("Отмена", attributes: attributeContainer)
+        let cancelText = NSLocalizedString("newHabit.cancelButton", comment: "")
+        configuration.attributedTitle = AttributedString(cancelText, attributes: attributeContainer)
         configuration.baseForegroundColor = .redForCancelButton
         configuration.background.cornerRadius = 16
         configuration.background.strokeColor = .redForCancelButton
@@ -83,7 +84,8 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         
         var attributeContainer = AttributeContainer()
         attributeContainer.font = UIFont.systemFont(ofSize: 16, weight: .medium)
-        configuration.attributedTitle = AttributedString("Создать", attributes: attributeContainer)
+        let createText = NSLocalizedString("newHabit.createButton", comment: "")
+        configuration.attributedTitle = AttributedString(createText, attributes: attributeContainer)
         
         button.configuration = configuration
         button.addTarget(self, action: #selector(createButtonTapped), for: .touchUpInside)
@@ -262,13 +264,14 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         
         let newTracker = Tracker(
             id: UUID(),
-            title: trackerName.isEmpty ? "Без названия" : trackerName,
+            title: trackerName,
             color: selectedColor,
             emoji: selectedEmoji,
             schedule: finalSchedule
         )
         
-        delegate?.didCreateTracker(newTracker, toCategory: selectedCategory ?? "Без категории")
+        let withoutCategoryText = NSLocalizedString("newHabit.noCategory", comment: "")
+        delegate?.didCreateTracker(newTracker, toCategory: selectedCategory ?? withoutCategoryText)
         dismiss(animated: true)
     }
     
@@ -325,16 +328,19 @@ extension NewHabitViewController: UITableViewDataSource {
         
         configuration.imageToTextPadding = 2
         
+        let categoryText = NSLocalizedString("newHabit.table.category", comment: "")
+        let scheduleText = NSLocalizedString("newHabit.table.schedule", comment: "")
+        let everyDayText = NSLocalizedString("newHabit.table.everyDay", comment: "")
         if indexPath.row == 0 {
-            configuration.text = "Категория"
+            configuration.text = categoryText
             configuration.secondaryText = selectedCategory // !!!!!
         } else {
-            configuration.text = "Расписание"
+            configuration.text = scheduleText
             if savedDays.isEmpty {
                 configuration.secondaryText = nil
             } else if
                 Set(WeekDay.allCases).isSubset(of: savedDays) {
-                configuration.secondaryText = "Каждый день"
+                configuration.secondaryText = everyDayText
             } else {
                 let shortNames = WeekDay.allCases
                     .filter({savedDays.contains($0)})
@@ -422,7 +428,7 @@ extension NewHabitViewController: UICollectionViewDataSource {
             let view = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "headerColors", for: indexPath) as? UICollectionViewListCell ?? UICollectionViewListCell()
             
             var configuration = UIListContentConfiguration.plainHeader()
-            configuration.text = "Цвет"
+            configuration.text = NSLocalizedString("newHabit.headerColors", comment: "")
             configuration.textProperties.color = .blackTracker
             configuration.textProperties.font = UIFont.systemFont(ofSize: 19, weight: .bold)
             configuration.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 28, bottom: 0, trailing: 0)

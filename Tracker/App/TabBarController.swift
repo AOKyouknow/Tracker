@@ -54,7 +54,7 @@ final class TabBarController: UITabBarController {
         let viewController = UIViewController()
 
         viewController.tabBarItem = UITabBarItem(
-            title: "Статистика",
+            title: NSLocalizedString("tabBar.statistics", comment: ""),
             image: UIImage(systemName: "hare.fill"),
             tag: 1
         )

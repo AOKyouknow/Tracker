@@ -1,0 +1,48 @@
+/* 
+  Localizable.strings
+  Tracker
+
+  Created by Алик on 10.12.2026.
+  
+*/
+
+"trackers.titleOfTab" = "Трекеры";
+"trackers.titleForTrackersEmptyLogo" = "Что будем отслеживать?";
+
+"trackers.searchController.placeholder" = "Поиск";
+
+"newHabit.titleLabel" = "Новая привычка";
+"newHabit.textField.placeholder" = "Введите название трекера";
+"newHabit.cancelButton" = "Отмена";
+"newHabit.createButton" = "Создать";
+"newHabit.noCategory" = "Без категории";
+"newHabit.headerColors" = "Цвет";
+"newHabit.table.category" = "Категория";
+"newHabit.table.schedule" = "Расписание";
+"newHabit.table.everyDay" = "Каждый день";
+
+"categories.titleLabel" = "Категория";
+"categories.placeholderStackView" = "Привычки и события можно\nобъединить по смыслу";
+"categories.addCategoryButton" = "Добавить категорию";
+
+"newCategory.titleLabel" = "Новая категория";
+"newCategory.textField" = "Введите название категории";
+"newCategory.doneButton" = "Готово";
+
+"tabBar.statistics" = "Статистика";
+
+"weekDay.monday" = "Понедельник";
+"weekDay.tuesday" = "Вторник";
+"weekDay.wednesday" = "Среда";
+"weekDay.thursday" = "Четверг";
+"weekDay.friday" = "Пятница";
+"weekDay.saturday" = "Суббота";
+"weekDay.sunday" = "Воскресенье";
+
+"weekDay.short.monday" = "Пн";
+"weekDay.short.tuesday" = "Вт";
+"weekDay.short.wednesday" = "Ср";
+"weekDay.short.thursday" = "Чт";
+"weekDay.short.friday" = "Пт";
+"weekDay.short.saturday" = "Сб";
+"weekDay.short.sunday" = "Вс";

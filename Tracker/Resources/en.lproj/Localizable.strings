@@ -1,0 +1,48 @@
+/* 
+  Localizable.strings
+  Tracker
+
+  Created by Алик on 10.12.2026.
+  
+*/
+
+"trackers.titleOfTab" = "Trackers";
+"trackers.titleForTrackersEmptyLogo" = "What will we track?";
+
+"trackers.searchController.placeholder" = "Search";
+
+"newHabit.titleLabel" = "New habit";
+"newHabit.textField.placeholder" = "Enter tracker name";
+"newHabit.cancelButton" = "Cancel";
+"newHabit.createButton" = "Create";
+"newHabit.noCategory" = "No category";
+"newHabit.headerColors" = "Color";
+"newHabit.table.category" = "Category";
+"newHabit.table.schedule" = "Schedule";
+"newHabit.table.everyDay" = "Every day";
+
+"categories.titleLabel" = "Category";
+"categories.placeholderStackView" = "Habits and events can be\ngrouped by meaning";
+"categories.addCategoryButton" = "Add category";
+
+"newCategory.titleLabel" = "New category";
+"newCategory.textField" = "Enter category name";
+"newCategory.doneButton" = "Done";
+
+"tabBar.statistics" = "Statistics";
+
+"weekDay.monday" = "Monday";
+"weekDay.tuesday" = "Tuesday";
+"weekDay.wednesday" = "Wednesday";
+"weekDay.thursday" = "Thursday";
+"weekDay.friday" = "Friday";
+"weekDay.saturday" = "Saturday";
+"weekDay.sunday" = "Sunday";
+
+"weekDay.short.monday" = "Mon";
+"weekDay.short.tuesday" = "Tue";
+"weekDay.short.wednesday" = "Wed";
+"weekDay.short.thursday" = "Thu";
+"weekDay.short.friday" = "Fri";
+"weekDay.short.saturday" = "Sat";
+"weekDay.short.sunday" = "Sun";

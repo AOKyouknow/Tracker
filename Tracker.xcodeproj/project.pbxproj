@@ -12,6 +12,8 @@
 		002027C830BDC3810056CEDF /* CategoriesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002027C730BDC3810056CEDF /* CategoriesViewController.swift */; };
 		002027CA30BDC3940056CEDF /* NewCategoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002027C930BDC3940056CEDF /* NewCategoryViewController.swift */; };
 		002027CC30C067250056CEDF /* CategoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002027CB30C067250056CEDF /* CategoryCell.swift */; };
+		002027E330CB222C0056CEDF /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 002027E130CB222C0056CEDF /* Localizable.strings */; };
+		002027E730CB28F70056CEDF /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = 002027E530CB28F70056CEDF /* Localizable.stringsdict */; };
 		00283AA0308A86ED00B35034 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283A9F308A86ED00B35034 /* AppDelegate.swift */; };
 		00283AA2308A86ED00B35034 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283AA1308A86ED00B35034 /* SceneDelegate.swift */; };
 		00283AA4308A86ED00B35034 /* TrackersViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283AA3308A86ED00B35034 /* TrackersViewController.swift */; };
@@ -44,6 +46,10 @@
 		002027C730BDC3810056CEDF /* CategoriesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesViewController.swift; sourceTree = "<group>"; };
 		002027C930BDC3940056CEDF /* NewCategoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewCategoryViewController.swift; sourceTree = "<group>"; };
 		002027CB30C067250056CEDF /* CategoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCell.swift; sourceTree = "<group>"; };
+		002027E230CB222C0056CEDF /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		002027E430CB223E0056CEDF /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		002027E630CB28F70056CEDF /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		002027E830CB29130056CEDF /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ru; path = ru.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		00283A9C308A86ED00B35034 /* Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		00283A9F308A86ED00B35034 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		00283AA1308A86ED00B35034 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -209,6 +215,8 @@
 				00283AA8308A86EF00B35034 /* Assets.xcassets */,
 				00283B3C30A7524200B35034 /* UIColorExtension.swift */,
 				00283B5730AF747400B35034 /* UIColorMarshalling.swift */,
+				002027E130CB222C0056CEDF /* Localizable.strings */,
+				002027E530CB28F70056CEDF /* Localizable.stringsdict */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -266,6 +274,7 @@
 			knownRegions = (
 				en,
 				Base,
+				ru,
 			);
 			mainGroup = 00283A93308A86ED00B35034;
 			productRefGroup = 00283A9D308A86ED00B35034 /* Products */;
@@ -283,6 +292,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				00283AA9308A86EF00B35034 /* Assets.xcassets in Resources */,
+				002027E330CB222C0056CEDF /* Localizable.strings in Resources */,
+				002027E730CB28F70056CEDF /* Localizable.stringsdict in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -325,6 +336,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		002027E130CB222C0056CEDF /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				002027E230CB222C0056CEDF /* en */,
+				002027E430CB223E0056CEDF /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		002027E530CB28F70056CEDF /* Localizable.stringsdict */ = {
+			isa = PBXVariantGroup;
+			children = (
+				002027E630CB28F70056CEDF /* en */,
+				002027E830CB29130056CEDF /* ru */,
+			);
+			name = Localizable.stringsdict;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		00283AAE308A86EF00B35034 /* Debug */ = {
