@@ -109,6 +109,7 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         trackerStore.delegate = self
         trackerCategoryStore.delegate = self
         trackerRecordStore.delegate = self
+        searchController.searchResultsUpdater = self
         
         loadInitialData()
     }
@@ -384,6 +385,31 @@ extension TrackersViewController: TrackerStoreDelegate {
 extension TrackersViewController: TrackerRecordStoreDelegate {
     func didUpdateRecords() {
         completedTrackers = Set((try? trackerRecordStore.fetchRecords()) ?? [])
+        collectionView.reloadData()
+    }
+}
+
+// MARK: - Search Controller Delegate
+
+extension TrackersViewController: UISearchResultsUpdating {
+    
+    func updateSearchResults(for searchController: UISearchController) {
+        if let searchText = searchController.searchBar.text, !searchText.isEmpty {
+            
+            let query = searchText.lowercased()
+            
+            visibleCategories = categories.compactMap { category in
+                let filtredTrackers = category.trackers.filter { tracker in
+                    tracker.title.lowercased().contains(query)
+                }
+                if filtredTrackers.isEmpty {
+                    return nil
+                }
+                return TrackerCategory(title: category.title, trackers: filtredTrackers)
+            }
+        } else {
+            visibleCategories = categories
+        }
         collectionView.reloadData()
     }
 }
