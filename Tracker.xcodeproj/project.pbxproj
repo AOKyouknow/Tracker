@@ -14,6 +14,7 @@
 		002027CC30C067250056CEDF /* CategoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002027CB30C067250056CEDF /* CategoryCell.swift */; };
 		002027E330CB222C0056CEDF /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 002027E130CB222C0056CEDF /* Localizable.strings */; };
 		002027E730CB28F70056CEDF /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = 002027E530CB28F70056CEDF /* Localizable.stringsdict */; };
+		0020282330D03DF20056CEDF /* EditHabitViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0020282230D03DF20056CEDF /* EditHabitViewController.swift */; };
 		00283AA0308A86ED00B35034 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283A9F308A86ED00B35034 /* AppDelegate.swift */; };
 		00283AA2308A86ED00B35034 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283AA1308A86ED00B35034 /* SceneDelegate.swift */; };
 		00283AA4308A86ED00B35034 /* TrackersViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283AA3308A86ED00B35034 /* TrackersViewController.swift */; };
@@ -50,6 +51,7 @@
 		002027E430CB223E0056CEDF /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		002027E630CB28F70056CEDF /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		002027E830CB29130056CEDF /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ru; path = ru.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		0020282230D03DF20056CEDF /* EditHabitViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditHabitViewController.swift; sourceTree = "<group>"; };
 		00283A9C308A86ED00B35034 /* Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		00283A9F308A86ED00B35034 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		00283AA1308A86ED00B35034 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -187,6 +189,7 @@
 				00283B043097906200B35034 /* TrackersCreationViewController.swift */,
 				00283B0630979F8500B35034 /* NewHabitViewController.swift */,
 				00283B3E30A7755B00B35034 /* ColorCollectionViewCell.swift */,
+				0020282230D03DF20056CEDF /* EditHabitViewController.swift */,
 			);
 			path = TrackerCreation;
 			sourceTree = "<group>";
@@ -317,6 +320,7 @@
 				00283B0D309FA27B00B35034 /* TrackerSectionHeaderView.swift in Sources */,
 				002027CA30BDC3940056CEDF /* NewCategoryViewController.swift in Sources */,
 				00FAD2F630B036380037B91B /* DataBaseStore.swift in Sources */,
+				0020282330D03DF20056CEDF /* EditHabitViewController.swift in Sources */,
 				00283AB6308E46A000B35034 /* Asset.swift in Sources */,
 				002027C830BDC3810056CEDF /* CategoriesViewController.swift in Sources */,
 				00283AA4308A86ED00B35034 /* TrackersViewController.swift in Sources */,

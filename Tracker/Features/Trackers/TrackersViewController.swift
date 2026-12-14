@@ -163,6 +163,21 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         ])
     }
     
+    private func updateTracker(_ tracker: Tracker, titleOfCategory: String) {
+        do {
+            var categoryCoreData = try trackerCategoryStore.fetchCategoryCoreData(with: titleOfCategory)
+            
+            if categoryCoreData == nil {
+                try trackerCategoryStore.addNewCategory(title: titleOfCategory)
+                categoryCoreData = try trackerCategoryStore.fetchCategoryCoreData(with: titleOfCategory)
+            }
+            
+            guard let category = categoryCoreData else { return }
+            try trackerStore.updateTracker(tracker, to: category)
+        } catch {
+            print("Ошибка при сохранении трекера: \(error)")
+        }
+    }
     
     private func addTracker(_ tracker: Tracker, titleOfCategory: String) {
         do {
@@ -263,6 +278,15 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         present(vc, animated: true)
     }
     
+    private func deleteTracker(_ tracker: Tracker) {
+        do {
+            try trackerStore.deleteTracker(with: tracker.id)
+            try trackerRecordStore.deleteRecords(for: tracker.id)
+            filterTrackersByDate()
+        } catch {
+            print("Ошибка при удалении трекера: \(error)")
+        }
+    }
     
     // MARK: - Actions
     
@@ -274,6 +298,39 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         self.currentDate = sender.date
         filterTrackersByDate()
     }
+    
+    private func editTracker(_ tracker: Tracker) {
+        let categoryTitle = categories.first { category in
+            category.trackers.contains { $0.id == tracker.id }
+        }?.title
+        
+        let completedCount = completedTrackers.filter { $0.trackerId == tracker.id }.count
+        
+        let editVC = EditHabitViewController(
+            tracker: tracker,
+            categoryTitle: categoryTitle,
+            completedDaysCount: completedCount
+        )
+        editVC.delegate = self
+        
+        present(editVC, animated: true)
+    }
+    
+    private func showDeleteConfirmation(for tracker: Tracker) {
+        let alert = UIAlertController(
+            title: nil, message: "Уверены ли вы, что хотите удалить трекер?", preferredStyle: .actionSheet
+        )
+        let delete = UIAlertAction(title: "Удалить", style: .destructive) { [weak self] _ in
+            self?.deleteTracker(tracker)
+        }
+        let cancel = UIAlertAction(title: "Отменить", style: .cancel)
+        
+        alert.addAction(delete)
+        alert.addAction(cancel)
+        present(alert, animated: true)
+    }
+    
+    
 }
 
 // MARK: - UICollectionViewDeleagateFlowLayout
@@ -411,5 +468,63 @@ extension TrackersViewController: UISearchResultsUpdating {
             visibleCategories = categories
         }
         collectionView.reloadData()
+    }
+}
+
+// MARK: - UICollectionViewDelegate
+
+extension TrackersViewController: UICollectionViewDelegate {
+    func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
+        let tracker = visibleCategories[indexPath.section].trackers[indexPath.item]
+        
+        return UIContextMenuConfiguration(identifier: indexPath as NSCopying,
+                                          previewProvider: nil) { [ weak self ] _ in
+            guard let self else { return nil }
+            
+            let editAction = UIAction(title: "Редактировать") { _ in
+                self.editTracker(tracker)
+            }
+            
+            let deleteAction = UIAction(title: "Удалить", attributes: .destructive) { _ in
+                self.showDeleteConfirmation(for: tracker)
+            }
+            
+            return UIMenu(children: [editAction, deleteAction])
+        }
+    }
+    
+    func collectionView(
+        _ collectionView: UICollectionView,
+        previewForHighlightingContextMenuWithConfiguration configuration: UIContextMenuConfiguration
+    ) -> UITargetedPreview? {
+        return makeTargetedPreview(for: configuration)
+    }
+    
+    func collectionView(
+        _ collectionView: UICollectionView,
+        previewForDismissingContextMenuWithConfiguration configuration: UIContextMenuConfiguration
+    ) -> UITargetedPreview? {
+        return makeTargetedPreview(for: configuration)
+    }
+    
+    private func makeTargetedPreview(for configuration: UIContextMenuConfiguration) -> UITargetedPreview? {
+        guard let indexPath = configuration.identifier as? IndexPath,
+              let cell = collectionView.cellForItem(at: indexPath) as? TrackerCollectionViewCell else {
+            return nil
+        }
+        
+        let parameters = UIPreviewParameters()
+        parameters.backgroundColor = .clear
+        
+        return UITargetedPreview(view: cell.cardView, parameters: parameters)
+    }
+    
+    
+}
+
+extension TrackersViewController: EditHabitViewControllerDelegate {
+    func didUpdateTracker(_ tracker: Tracker, toCategory categoryTitle: String) {
+        updateTracker(tracker, titleOfCategory: categoryTitle)
+        filterTrackersByDate()
     }
 }

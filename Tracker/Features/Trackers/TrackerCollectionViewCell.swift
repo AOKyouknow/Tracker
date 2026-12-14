@@ -14,7 +14,7 @@ protocol TrackerCellDelegate: AnyObject {
 final class TrackerCollectionViewCell: UICollectionViewCell {
     weak var delegate: TrackerCellDelegate?
     
-    private lazy var cardView: UIView = {
+    lazy var cardView: UIView = {
         let card = UIView()
         card.layer.cornerRadius = 16
         card.layer.masksToBounds = true
@@ -23,7 +23,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         return card
     }()
     
-    private lazy var smileLabel: UILabel = {
+    lazy var smileLabel: UILabel = {
         let smile = UILabel()
         smile.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         smile.text = "😪"
@@ -37,7 +37,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         return smile
     }()
     
-    private lazy var titleOfTracker: UILabel = {
+    lazy var titleOfTracker: UILabel = {
         let label = UILabel()
         label.font = UIFont.systemFont(ofSize: 12, weight: .medium)
         label.text = "Поливать растения"
@@ -47,7 +47,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         return label
     }()
     
-    private lazy var amountOfDays: UILabel = {
+    lazy var amountOfDays: UILabel = {
         let amount = UILabel()
         amount.font = UIFont.systemFont(ofSize: 12, weight: .medium)
         amount.text = "0 дней"
@@ -57,7 +57,7 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         return amount
     }()
     
-    private lazy var markButton: UIButton = {
+    lazy var markButton: UIButton = {
         let button = UIButton()
         
         var configuration = UIButton.Configuration.plain()
@@ -76,9 +76,14 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
     
     override init(frame: CGRect) {
         super.init(frame: frame)
-        [cardView, smileLabel, titleOfTracker, amountOfDays, markButton].forEach({
+        [cardView, amountOfDays, markButton].forEach({
             contentView.addSubview($0)
         })
+        
+        [smileLabel, titleOfTracker].forEach {
+            cardView.addSubview($0)
+        }
+        
         NSLayoutConstraint.activate([
             cardView.topAnchor.constraint(equalTo: contentView.topAnchor),
             cardView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
