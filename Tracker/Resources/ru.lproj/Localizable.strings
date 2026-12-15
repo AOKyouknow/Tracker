@@ -13,7 +13,7 @@
 
 "newHabit.titleLabel" = "Новая привычка";
 "newHabit.textField.placeholder" = "Введите название трекера";
-"newHabit.cancelButton" = "Отмена";
+"newHabit.cancelButton" = "Отменить";
 "newHabit.createButton" = "Создать";
 "newHabit.noCategory" = "Без категории";
 "newHabit.headerColors" = "Цвет";
@@ -46,3 +46,13 @@
 "weekDay.short.friday" = "Пт";
 "weekDay.short.saturday" = "Сб";
 "weekDay.short.sunday" = "Вс";
+
+"filtersButton" = "Фильтры";
+
+"filters.allTrackers" = "Все трекеры";
+"filters.todayTrackers" = "Трекеры на сегодня";
+"filters.completed" = "Завершённые";
+"filters.uncompleted" = "Незавершённые";
+
+"contextMenu.edit" = "Редактировать";
+"contextMenu.delete" = "Удалить";

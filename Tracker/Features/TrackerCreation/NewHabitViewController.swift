@@ -37,7 +37,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         textField.placeholder = NSLocalizedString("newHabit.textField.placeholder", comment: "")
         textField.layer.cornerRadius = 16
         textField.borderStyle = .none
-        textField.backgroundColor = .backgroundGray.withAlphaComponent(0.3)
+        textField.backgroundColor = .backgroundGray
         let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 0))
         textField.leftView = paddingView
         textField.leftViewMode = .always
@@ -53,6 +53,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         table.dataSource = self
         table.layer.cornerRadius = 16
         table.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+        table.separatorColor = UIColor(resource: .inset)
         table.translatesAutoresizingMaskIntoConstraints = false
         return table
     }()
@@ -79,7 +80,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         let button = UIButton()
         var configuration = UIButton.Configuration.filled()
         configuration.baseBackgroundColor = .grayTracker
-        configuration.baseForegroundColor = .white
+        configuration.baseForegroundColor = .systemBackground
         configuration.background.cornerRadius = 16
         
         var attributeContainer = AttributeContainer()
@@ -156,7 +157,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
     //MARK: - Methods
     
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = .systemBackground
         
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)
@@ -316,7 +317,7 @@ extension NewHabitViewController: UITableViewDataSource {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
         
         var background = UIBackgroundConfiguration.clear()
-        background.backgroundColor = .backgroundGray.withAlphaComponent(0.3)
+        background.backgroundColor = .backgroundGray
         cell.backgroundConfiguration = background
         
         var configuration = UIListContentConfiguration.subtitleCell()

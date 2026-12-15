@@ -19,10 +19,10 @@ enum TrackerFilter: Int, CaseIterable {
     
     var title: String {
         switch self {
-        case .all: return "Все трекеры"
-        case .today: return "Трекеры на сегодня"
-        case .completed: return "Завершённые"
-        case .uncompleted: return "Незавершённые"
+        case .all: return NSLocalizedString("filters.allTrackers", comment: "")
+        case .today: return NSLocalizedString("filters.todayTrackers", comment: "")
+        case .completed: return NSLocalizedString("filters.completed", comment: "")
+        case .uncompleted: return NSLocalizedString("filters.uncompleted", comment: "")
         }
     }
     
@@ -54,6 +54,7 @@ class FiltersViewController: UIViewController {
         table.register(UITableViewCell.self, forCellReuseIdentifier: "filterCell")
         table.translatesAutoresizingMaskIntoConstraints = false
         
+        table.separatorColor = .inset
         table.backgroundColor = .clear
         return table
     }()
@@ -64,7 +65,7 @@ class FiltersViewController: UIViewController {
     }
     
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = .systemBackground
         view.addSubview(titleVC)
         view.addSubview(tableView)
         

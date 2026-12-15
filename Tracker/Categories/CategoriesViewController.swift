@@ -30,6 +30,7 @@ final class CategoriesViewController: UIViewController {
         table.tableFooterView = UIView()
         table.dataSource = self
         table.delegate = self
+        table.separatorColor = UIColor(resource: .inset)
         table.translatesAutoresizingMaskIntoConstraints = false
         return table
     }()
@@ -66,7 +67,7 @@ final class CategoriesViewController: UIViewController {
     private lazy var addCategoryButton: UIButton = {
         let button = UIButton(type: .system)
         button.setTitle(NSLocalizedString("categories.addCategoryButton", comment: ""), for: .normal)
-        button.setTitleColor(.white, for: .normal)
+        button.setTitleColor(.systemBackground, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
         button.backgroundColor = UIColor(resource: .blackTracker)
         button.layer.cornerRadius = 16

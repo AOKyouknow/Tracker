@@ -107,7 +107,7 @@ final class EditHabitViewController: UIViewController, ScheduleViewControllerDel
         let button = UIButton()
         var configuration = UIButton.Configuration.filled()
         configuration.baseBackgroundColor = .blackTracker
-        configuration.baseForegroundColor = .white
+        configuration.baseForegroundColor = .systemBackground
         configuration.background.cornerRadius = 16
         
         var attributeContainer = AttributeContainer()
@@ -178,7 +178,7 @@ final class EditHabitViewController: UIViewController, ScheduleViewControllerDel
     
     // MARK: - Methods
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = .systemBackground
         
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)

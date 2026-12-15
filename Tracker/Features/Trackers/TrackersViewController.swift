@@ -60,6 +60,12 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         datePicker.preferredDatePickerStyle = .compact
         datePicker.locale = Locale(identifier: "de_CH")
         datePicker.addTarget(self, action: #selector(dateChanged), for: .valueChanged)
+        datePicker.backgroundColor = .datePicker
+        
+        datePicker.layer.masksToBounds = true
+        datePicker.overrideUserInterfaceStyle = .light
+        datePicker.tintColor = .black
+        datePicker.layer.cornerRadius = 8
         
         datePicker.translatesAutoresizingMaskIntoConstraints = false
         return datePicker
@@ -107,7 +113,8 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         configuration.baseForegroundColor = .white
         var attributeContainer = AttributeContainer()
         attributeContainer.font = UIFont.systemFont(ofSize: 17, weight: .regular)
-        configuration.attributedTitle = AttributedString("Фильтры", attributes: attributeContainer)
+        let localizedText = NSLocalizedString("filtersButton", comment: "")
+        configuration.attributedTitle = AttributedString(localizedText, attributes: attributeContainer)
         configuration.background.cornerRadius = 16
         
         button.configuration = configuration
@@ -139,10 +146,9 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     }
     
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = .systemBackground
         navigationItem.leftBarButtonItem = navBarItem
         navigationItem.searchController = searchController
-        view.backgroundColor = .white
         
         let datePickerBarButtonItem = UIBarButtonItem(customView: datePicker)
         navigationItem.rightBarButtonItem = datePickerBarButtonItem
@@ -524,11 +530,14 @@ extension TrackersViewController: UICollectionViewDelegate {
                                           previewProvider: nil) { [ weak self ] _ in
             guard let self else { return nil }
             
-            let editAction = UIAction(title: "Редактировать") { _ in
+            let editText = NSLocalizedString("contextMenu.edit", comment: "")
+            let deleteText = NSLocalizedString("contextMenu.delete", comment: "")
+            
+            let editAction = UIAction(title: editText) { _ in
                 self.editTracker(tracker)
             }
             
-            let deleteAction = UIAction(title: "Удалить", attributes: .destructive) { _ in
+            let deleteAction = UIAction(title: deleteText, attributes: .destructive) { _ in
                 self.showDeleteConfirmation(for: tracker)
             }
             

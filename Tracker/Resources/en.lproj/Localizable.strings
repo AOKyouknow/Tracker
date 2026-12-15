@@ -46,3 +46,13 @@
 "weekDay.short.friday" = "Fri";
 "weekDay.short.saturday" = "Sat";
 "weekDay.short.sunday" = "Sun";
+
+"filtersButton" = "Filters";
+
+"filters.allTrackers" = "All trackers";
+"filters.todayTrackers" = "Trackers for today";
+"filters.completed" = "Completed";
+"filters.uncompleted" = "Uncompleted";
+
+"contextMenu.edit" = "Edit";
+"contextMenu.delete" = "Delete";
