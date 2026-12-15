@@ -417,8 +417,8 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
-        _ = section == visibleCategories.count - 1
-        return UIEdgeInsets(top: 0, left: 16, bottom: 80, right: 16)
+        let isLastSection = section == visibleCategories.count - 1
+        return UIEdgeInsets(top: 0, left: 16, bottom: isLastSection ? 80 : 16, right: 16)
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
@@ -514,7 +514,7 @@ extension TrackersViewController: TrackerStoreDelegate {
 extension TrackersViewController: TrackerRecordStoreDelegate {
     func didUpdateRecords() {
         completedTrackers = Set((try? trackerRecordStore.fetchRecords()) ?? [])
-        collectionView.reloadData()
+        filterTrackersByDate()
     }
 }
 

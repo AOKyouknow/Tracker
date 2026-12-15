@@ -38,7 +38,7 @@ class FiltersViewController: UIViewController {
     
     private lazy var titleVC: UILabel = {
         let label = UILabel()
-        label.text = "Фильтры"
+        label.text = NSLocalizedString("filtersButton", comment: "")
         label.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         label.textAlignment = .center
         
