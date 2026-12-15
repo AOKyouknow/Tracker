@@ -103,6 +103,7 @@ extension FiltersViewController: UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "filterCell", for: indexPath)
+        let filterAtRow = TrackerFilter.allCases[indexPath.row]
         
         var background = UIBackgroundConfiguration.clear()
         background.backgroundColor = .backgroundGray.withAlphaComponent(0.3)
@@ -111,14 +112,13 @@ extension FiltersViewController: UITableViewDataSource {
         var configuration = UIListContentConfiguration.cell()
         configuration.textProperties.font = UIFont.systemFont(ofSize: 17, weight: .regular)
         configuration.textProperties.color = .blackTracker
-        configuration.text = Asset.arrayOfState[indexPath.row]
+        configuration.text = filterAtRow.title
         
         cell.accessoryType = .disclosureIndicator
         cell.selectionStyle = .none
         cell.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
         
-        let filterAtRow = TrackerFilter.allCases[indexPath.row]
-        if filterAtRow == selectedFilter && selectedFilter.isActive {
+       if filterAtRow == selectedFilter && selectedFilter.isActive {
             cell.accessoryType = .checkmark
         } else {
             cell.accessoryType = .none
