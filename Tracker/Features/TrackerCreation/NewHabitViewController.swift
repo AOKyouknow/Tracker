@@ -198,7 +198,6 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
             contentView.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
             contentView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
             contentView.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
-            //почему такие рамки я использовал????
             
             buttonStackView.topAnchor.constraint(equalTo: colorsCollectionView.bottomAnchor, constant: 40),
             buttonStackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -16),
@@ -231,7 +230,6 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         tableView.reloadData()
         updateCreateButtonState()
     }
-    
     
     private func updateCreateButtonState() {
         let trimmedText = textField.text?.trimmingCharacters(in: .whitespaces) ?? ""
@@ -352,7 +350,6 @@ extension NewHabitViewController: UITableViewDataSource {
         
         cell.contentConfiguration = configuration
         
-        
         cell.accessoryType = .disclosureIndicator
         cell.selectionStyle = .none
         
@@ -366,10 +363,6 @@ extension NewHabitViewController: UITableViewDataSource {
         75
     }
 }
-
-
-
-
 
 // MARK: - UICollectionViewDataSource
 
@@ -439,10 +432,7 @@ extension NewHabitViewController: UICollectionViewDataSource {
             return view
         }
     }
-    
-    
 }
-
 
 // MARK: - UICollectionViewDelegateFlowLayout
 
@@ -462,8 +452,6 @@ extension NewHabitViewController: UICollectionViewDelegateFlowLayout {
         return CGSize(width: place, height: place)
     }
     
-    
-    
     func collectionView(
         _ collectionView: UICollectionView,
         layout collectionViewLayout: UICollectionViewLayout,
@@ -472,8 +460,6 @@ extension NewHabitViewController: UICollectionViewDelegateFlowLayout {
         return UIEdgeInsets(top: 31, left: 29, bottom: 31, right: 29)
     }
     
-    
-    
     func collectionView(
         _ collectionView: UICollectionView,
         layout collectionViewLayout: UICollectionViewLayout,
@@ -481,8 +467,6 @@ extension NewHabitViewController: UICollectionViewDelegateFlowLayout {
     ) -> CGSize {
         return CGSize(width: collectionView.frame.width, height: 18)
     }
-    
-    
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         switch collectionView {

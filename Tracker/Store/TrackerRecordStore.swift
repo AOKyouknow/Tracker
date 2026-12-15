@@ -91,6 +91,11 @@ final class TrackerRecordStore: NSObject {
             try context.save()
         }
     }
+    
+    func fetchAllRecordsCount() -> Int {
+        let request = TrackerRecordCoreData.fetchRequest()
+        return (try? context.count(for: request)) ?? 0
+    }
 }
 
 extension TrackerRecordStore: NSFetchedResultsControllerDelegate {

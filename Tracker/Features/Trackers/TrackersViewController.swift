@@ -137,6 +137,16 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         loadInitialData()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        AnalyticsService.shared.report(event: .open, screen: .main)
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        AnalyticsService.shared.report(event: .close, screen: .main)
+    }
+    
     // MARK: - Private Methods
     
     private func loadInitialData() {
@@ -224,6 +234,7 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     }
     
     private func trackerCompletion(id: UUID) {
+        AnalyticsService.shared.report(event: .click, screen: .main, item: .track)
         let dateOnly = Calendar.current.startOfDay(for: currentDate)
         let record = TrackerRecord(trackerId: id, date: dateOnly)
         
@@ -253,11 +264,9 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
                 guard tracker.schedule.contains(currentWeekDay) else { return false }
                 hasTrackersOnSelectedDate = true
                 
-                // 2. Проверяем текст поиска
                 let matchesSearch = searchText.isEmpty || tracker.title.lowercased().contains(searchText)
                 guard matchesSearch else { return false }
                 
-                // 3. Проверяем выбранный фильтр
                 switch currentFilter {
                 case .all, .today:
                     return true
@@ -304,18 +313,16 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     
     private func reloadPlaceholder(hasTrackersOnSelectedDate: Bool) {
         if !visibleCategories.isEmpty {
-            emptyLogoTextStackView.isHidden = true // или твои imageView и label
+            emptyLogoTextStackView.isHidden = true
             return
         }
         emptyLogoTextStackView.isHidden = false
         
         if hasTrackersOnSelectedDate {
-            // Трекеры на день есть, но фильтр или поиск ничего не нашли
-            trackersEmptyLogo.image = UIImage(resource: .nothingFound) // иконка с моноклем
+            trackersEmptyLogo.image = UIImage(resource: .nothingFound)
             titleForTrackersEmptyLogo.text = "Ничего не найдено"
         } else {
-            // На выбранную дату вообще нет трекеров
-            trackersEmptyLogo.image = UIImage(resource: .trackersEmptyLogo) // твоя стандартная звезда
+            trackersEmptyLogo.image = UIImage(resource: .trackersEmptyLogo)
             titleForTrackersEmptyLogo.text = "Что будем отслеживать?"
         }
     }
@@ -344,24 +351,6 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         } catch {
             print("Ошибка при удалении трекера: \(error)")
         }
-    }
-    
-    // MARK: - Actions
-    
-    @objc private func plusButtonTapped() {
-        createNewHabitVC()
-    }
-    
-    @objc private func dateChanged(_ sender: UIDatePicker) {
-        self.currentDate = sender.date
-        filterTrackersByDate()
-    }
-    
-    @objc private func filterButtonTapped() {
-        let filtersVC = FiltersViewController()
-        filtersVC.delegate = self
-        filtersVC.selectedFilter = currentFilter // Передаем текущий фильтр
-        present(filtersVC, animated: true)
     }
     
     private func editTracker(_ tracker: Tracker) {
@@ -395,6 +384,25 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         present(alert, animated: true)
     }
     
+    // MARK: - Actions
+    
+    @objc private func plusButtonTapped() {
+        AnalyticsService.shared.report(event: .click, screen: .main, item: .addTrack)
+        createNewHabitVC()
+    }
+    
+    @objc private func dateChanged(_ sender: UIDatePicker) {
+        self.currentDate = sender.date
+        filterTrackersByDate()
+    }
+    
+    @objc private func filterButtonTapped() {
+        AnalyticsService.shared.report(event: .click, screen: .main, item: .filter)
+        let filtersVC = FiltersViewController()
+        filtersVC.delegate = self
+        filtersVC.selectedFilter = currentFilter // Передаем текущий фильтр
+        present(filtersVC, animated: true)
+    }
 }
 
 // MARK: - UICollectionViewDeleagateFlowLayout
@@ -411,7 +419,6 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
         _ = section == visibleCategories.count - 1
         return UIEdgeInsets(top: 0, left: 16, bottom: 80, right: 16)
-        //bottom: isLastSection ? 16 : 0
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
@@ -534,10 +541,12 @@ extension TrackersViewController: UICollectionViewDelegate {
             let deleteText = NSLocalizedString("contextMenu.delete", comment: "")
             
             let editAction = UIAction(title: editText) { _ in
+                AnalyticsService.shared.report(event: .click, screen: .main, item: .edit)
                 self.editTracker(tracker)
             }
             
             let deleteAction = UIAction(title: deleteText, attributes: .destructive) { _ in
+                AnalyticsService.shared.report(event: .click, screen: .main, item: .delete)
                 self.showDeleteConfirmation(for: tracker)
             }
             

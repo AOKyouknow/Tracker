@@ -56,3 +56,7 @@
 
 "contextMenu.edit" = "Редактировать";
 "contextMenu.delete" = "Удалить";
+
+"statistics.title" = "Статистика";
+"statistics.emptyState" = "Анализировать пока нечего";
+"statistics.completedTrackers" = "Трекеров завершено";

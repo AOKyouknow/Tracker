@@ -56,3 +56,7 @@
 
 "contextMenu.edit" = "Edit";
 "contextMenu.delete" = "Delete";
+
+"statistics.title" = "Statistics";
+"statistics.emptyState" = "Nothing to analyze yet";
+"statistics.completedTrackers" = "Trackers completed";

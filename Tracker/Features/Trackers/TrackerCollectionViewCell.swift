@@ -117,44 +117,6 @@ final class TrackerCollectionViewCell: UICollectionViewCell {
         delegate?.didTapConnectionButton(in: self)
     }
     
-//    func configure(with tracker: Tracker, isCompleted: Bool, completedDaysCount: Int, isEnabled: Bool) {
-//        titleOfTracker.text = tracker.title
-//        cardView.backgroundColor = tracker.color
-//        
-//        markButton.isEnabled = isEnabled
-//        markButton.alpha = isEnabled ? 1.0 : 0.5
-//        
-//        var config = markButton.configuration
-//        config?.image = UIImage(
-//            systemName: isCompleted ? "checkmark" : "plus",
-//            withConfiguration: UIImage.SymbolConfiguration(pointSize: 12, weight: .bold)
-//        )
-//        
-//        if isCompleted {
-//            config?.background.backgroundColor = tracker.color.withAlphaComponent(0.3)
-//            config?.baseForegroundColor = tracker.color
-//        } else {
-//            config?.background.backgroundColor = tracker.color
-//            config?.baseForegroundColor = .white
-//        }
-//        
-//        markButton.configuration = config
-//        
-//        smileLabel.text = tracker.emoji
-//        
-//        amountOfDays.text = "\(completedDaysCount) \(choiceOfdayWord(completedDaysCount))"
-//        func choiceOfdayWord(_ daysCount: Int) -> String {
-//            switch daysCount {
-//            case 1:
-//                return "день"
-//            case 2...4:
-//                return "дня"
-//            default:
-//                return "дней"
-//            }
-//        }
-//    }
-    
     func configure(with tracker: Tracker, isCompleted: Bool, completedDaysCount: Int, isEnabled: Bool) {
         titleOfTracker.text = tracker.title
         cardView.backgroundColor = tracker.color

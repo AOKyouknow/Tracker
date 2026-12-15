@@ -41,6 +41,10 @@
 		00283B5830AF747400B35034 /* UIColorMarshalling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283B5730AF747400B35034 /* UIColorMarshalling.swift */; };
 		00AC748A30D1AD1D00DDE9E3 /* TrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AC748930D1AD1D00DDE9E3 /* TrackerTests.swift */; };
 		00AC749230D1AD7A00DDE9E3 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 00AC749130D1AD7A00DDE9E3 /* SnapshotTesting */; };
+		00AC749530D1C9F000DDE9E3 /* AppMetricaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 00AC749430D1C9F000DDE9E3 /* AppMetricaCore */; };
+		00AC749730D1CAA700DDE9E3 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AC749630D1CAA700DDE9E3 /* AnalyticsService.swift */; };
+		00AC749A30D1CF5A00DDE9E3 /* StatisticsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AC749930D1CF5A00DDE9E3 /* StatisticsCard.swift */; };
+		00AC749C30D1CFE500DDE9E3 /* StatisticsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AC749B30D1CFE500DDE9E3 /* StatisticsViewController.swift */; };
 		00FAD2F630B036380037B91B /* DataBaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAD2F530B036380037B91B /* DataBaseStore.swift */; };
 /* End PBXBuildFile section */
 
@@ -93,6 +97,9 @@
 		00283B5730AF747400B35034 /* UIColorMarshalling.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIColorMarshalling.swift; sourceTree = "<group>"; };
 		00AC748730D1AD1D00DDE9E3 /* TrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00AC748930D1AD1D00DDE9E3 /* TrackerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerTests.swift; sourceTree = "<group>"; };
+		00AC749630D1CAA700DDE9E3 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
+		00AC749930D1CF5A00DDE9E3 /* StatisticsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCard.swift; sourceTree = "<group>"; };
+		00AC749B30D1CFE500DDE9E3 /* StatisticsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewController.swift; sourceTree = "<group>"; };
 		00FAD2F530B036380037B91B /* DataBaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBaseStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -101,6 +108,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00AC749530D1C9F000DDE9E3 /* AppMetricaCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -183,6 +191,7 @@
 				00283B0030973FA000B35034 /* TrackerCategory.swift */,
 				00283B0230973FB200B35034 /* TrackerRecord.swift */,
 				00283B4230A9DC6200B35034 /* CoreDataModels.xcdatamodeld */,
+				00AC749630D1CAA700DDE9E3 /* AnalyticsService.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -200,6 +209,7 @@
 		00283B0F30A0932500B35034 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				00AC749830D1CF3D00DDE9E3 /* Statistic */,
 				00283B1230A0938D00B35034 /* Schedule */,
 				00283B1130A0936100B35034 /* TrackerCreation */,
 				00283B1030A0933700B35034 /* Trackers */,
@@ -278,6 +288,15 @@
 			path = TrackerTests;
 			sourceTree = "<group>";
 		};
+		00AC749830D1CF3D00DDE9E3 /* Statistic */ = {
+			isa = PBXGroup;
+			children = (
+				00AC749930D1CF5A00DDE9E3 /* StatisticsCard.swift */,
+				00AC749B30D1CFE500DDE9E3 /* StatisticsViewController.swift */,
+			);
+			path = Statistic;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -294,6 +313,9 @@
 			dependencies = (
 			);
 			name = Tracker;
+			packageProductDependencies = (
+				00AC749430D1C9F000DDE9E3 /* AppMetricaCore */,
+			);
 			productName = Tracker;
 			productReference = 00283A9C308A86ED00B35034 /* Tracker.app */;
 			productType = "com.apple.product-type.application";
@@ -350,6 +372,7 @@
 			mainGroup = 00283A93308A86ED00B35034;
 			packageReferences = (
 				00AC749030D1AD7A00DDE9E3 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+				00AC749330D1C9F000DDE9E3 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */,
 			);
 			productRefGroup = 00283A9D308A86ED00B35034 /* Products */;
 			projectDirPath = "";
@@ -393,6 +416,7 @@
 				0020282730D065430056CEDF /* FiltersViewController.swift in Sources */,
 				00283B5230ADC62F00B35034 /* TrackerStore.swift in Sources */,
 				00283B0B309E1E2E00B35034 /* TrackerCollectionViewCell.swift in Sources */,
+				00AC749730D1CAA700DDE9E3 /* AnalyticsService.swift in Sources */,
 				00283B053097906200B35034 /* TrackersCreationViewController.swift in Sources */,
 				00283B4430A9DC6200B35034 /* CoreDataModels.xcdatamodeld in Sources */,
 				00283B0330973FB200B35034 /* TrackerRecord.swift in Sources */,
@@ -400,6 +424,7 @@
 				00283B0D309FA27B00B35034 /* TrackerSectionHeaderView.swift in Sources */,
 				002027CA30BDC3940056CEDF /* NewCategoryViewController.swift in Sources */,
 				00FAD2F630B036380037B91B /* DataBaseStore.swift in Sources */,
+				00AC749A30D1CF5A00DDE9E3 /* StatisticsCard.swift in Sources */,
 				0020282330D03DF20056CEDF /* EditHabitViewController.swift in Sources */,
 				00283AB6308E46A000B35034 /* Asset.swift in Sources */,
 				002027C830BDC3810056CEDF /* CategoriesViewController.swift in Sources */,
@@ -411,6 +436,7 @@
 				00283AA0308A86ED00B35034 /* AppDelegate.swift in Sources */,
 				00283B3D30A7524200B35034 /* UIColorExtension.swift in Sources */,
 				00283B5630ADC66900B35034 /* TrackerRecordStore.swift in Sources */,
+				00AC749C30D1CFE500DDE9E3 /* StatisticsViewController.swift in Sources */,
 				002027A130BD72F10056CEDF /* OnboardingViewController.swift in Sources */,
 				00283B5430ADC65200B35034 /* TrackerCategoryStore.swift in Sources */,
 				00283B09309B9E6200B35034 /* ScheduleViewController.swift in Sources */,
@@ -711,6 +737,14 @@
 				minimumVersion = 1.19.7;
 			};
 		};
+		00AC749330D1C9F000DDE9E3 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/appmetrica/appmetrica-sdk-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.1.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -718,6 +752,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 00AC749030D1AD7A00DDE9E3 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
 			productName = SnapshotTesting;
+		};
+		00AC749430D1C9F000DDE9E3 /* AppMetricaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 00AC749330D1C9F000DDE9E3 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */;
+			productName = AppMetricaCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 
