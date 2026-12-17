@@ -13,7 +13,7 @@ final class TabBarController: UITabBarController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         configureAppearance()
         configureViewControllers()
     }
@@ -37,28 +37,28 @@ final class TabBarController: UITabBarController {
             makeStatisticsViewController()
         ]
     }
-
+    
     private func makeTrackersViewController() -> UIViewController {
         let viewController = TrackersViewController()
-
+        
         viewController.tabBarItem = UITabBarItem(
             title: "Трекеры",
             image: UIImage(systemName: "record.circle.fill"),
             tag: 0
         )
-
+        
         return UINavigationController(rootViewController: viewController)
     }
-
+    
     private func makeStatisticsViewController() -> UIViewController {
-        let viewController = UIViewController()
-
+        let viewController = StatisticsViewController()
+        
         viewController.tabBarItem = UITabBarItem(
-            title: "Статистика",
+            title: NSLocalizedString("tabBar.statistics", comment: ""),
             image: UIImage(systemName: "hare.fill"),
             tag: 1
         )
-
+        
         return viewController
     }
     

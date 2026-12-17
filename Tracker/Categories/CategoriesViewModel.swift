@@ -68,7 +68,7 @@ final class CategoriesViewModel {
         onCategorySelected?(title)
     }
     
-   func cellViewModel(at index: Int) -> CategoryCellViewModel? {
+    func cellViewModel(at index: Int) -> CategoryCellViewModel? {
         guard index < categories.count else { return nil }
         
         let title = categories[index].title
@@ -84,7 +84,7 @@ final class CategoriesViewModel {
         )
     }
     
-   var numberOfCategories: Int {
+    var numberOfCategories: Int {
         categories.count
     }
     

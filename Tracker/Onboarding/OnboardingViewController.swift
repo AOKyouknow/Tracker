@@ -26,14 +26,14 @@ final class OnboardingViewController: UIPageViewController {
     }()
     
     private lazy var pageControl: UIPageControl = {
-            let control = UIPageControl()
-            control.numberOfPages = arrayOfView.count
-            control.currentPage = 0
-            control.currentPageIndicatorTintColor = .blackTracker
-            control.pageIndicatorTintColor = .blackTracker.withAlphaComponent(0.3)
-            control.translatesAutoresizingMaskIntoConstraints = false
-            return control
-        }()
+        let control = UIPageControl()
+        control.numberOfPages = arrayOfView.count
+        control.currentPage = 0
+        control.currentPageIndicatorTintColor = .blackTracker
+        control.pageIndicatorTintColor = .blackTracker.withAlphaComponent(0.3)
+        control.translatesAutoresizingMaskIntoConstraints = false
+        return control
+    }()
     
     private lazy var arrayOfView: [UIViewController] = [
         createOnboardingView(picture: .bg1, label: "Отслеживайте только\nто, что хотите"),
@@ -43,7 +43,7 @@ final class OnboardingViewController: UIPageViewController {
     init() {
         super.init(transitionStyle: .scroll, navigationOrientation: .horizontal, options: nil)
     }
-
+    
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
@@ -51,7 +51,7 @@ final class OnboardingViewController: UIPageViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         dataSource = self
-                delegate = self
+        delegate = self
         if let first = arrayOfView.first {
             setViewControllers([first], direction: .forward, animated: true, completion: nil)
         }
@@ -64,30 +64,30 @@ final class OnboardingViewController: UIPageViewController {
         let vc = UIViewController()
         
         let image = UIImageView(image: picture)
-            image.contentMode = .scaleAspectFill
-            image.clipsToBounds = true
+        image.contentMode = .scaleAspectFill
+        image.clipsToBounds = true
         
         let text = UILabel()
-            text.text = label
-            text.font = .systemFont(ofSize: 32, weight: .bold)
-            text.textColor = .blackTracker
-            text.textAlignment = .center
-            text.numberOfLines = 0
+        text.text = label
+        text.font = .systemFont(ofSize: 32, weight: .bold)
+        text.textColor = .blackTracker
+        text.textAlignment = .center
+        text.numberOfLines = 0
         
         [image, text].forEach {
-        $0.translatesAutoresizingMaskIntoConstraints = false
-        vc.view.addSubview($0)
+            $0.translatesAutoresizingMaskIntoConstraints = false
+            vc.view.addSubview($0)
         }
         
         NSLayoutConstraint.activate([
             image.topAnchor.constraint(equalTo: vc.view.topAnchor),
-                    image.bottomAnchor.constraint(equalTo: vc.view.bottomAnchor),
-                    image.leadingAnchor.constraint(equalTo: vc.view.leadingAnchor),
-                    image.trailingAnchor.constraint(equalTo: vc.view.trailingAnchor),
-                    
-                    text.bottomAnchor.constraint(equalTo: vc.view.safeAreaLayoutGuide.bottomAnchor, constant: -270),
-                    text.leadingAnchor.constraint(equalTo: vc.view.leadingAnchor, constant: 16),
-                    text.trailingAnchor.constraint(equalTo: vc.view.trailingAnchor, constant: -16)
+            image.bottomAnchor.constraint(equalTo: vc.view.bottomAnchor),
+            image.leadingAnchor.constraint(equalTo: vc.view.leadingAnchor),
+            image.trailingAnchor.constraint(equalTo: vc.view.trailingAnchor),
+            
+            text.bottomAnchor.constraint(equalTo: vc.view.safeAreaLayoutGuide.bottomAnchor, constant: -270),
+            text.leadingAnchor.constraint(equalTo: vc.view.leadingAnchor, constant: 16),
+            text.trailingAnchor.constraint(equalTo: vc.view.trailingAnchor, constant: -16)
         ])
         
         return vc

@@ -15,7 +15,7 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     var visibleCategories: [TrackerCategory] = []
     var completedTrackers: Set<TrackerRecord> = []
     var currentDate: Date = Date()
-    
+    private var currentFilter: TrackerFilter = .all
     private let trackerStore = TrackerStore()
     private let trackerCategoryStore = TrackerCategoryStore()
     private let trackerRecordStore = TrackerRecordStore()
@@ -33,7 +33,7 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     
     private var titleOfTab: UILabel = {
         let titleOfTab = UILabel()
-        titleOfTab.text = "Трекеры"
+        titleOfTab.text = NSLocalizedString("trackers.titleOfTab", comment: "")
         titleOfTab.font = UIFont.systemFont(ofSize: CGFloat(Asset.Font.sizeOfTitle), weight: .bold)
         titleOfTab.translatesAutoresizingMaskIntoConstraints = false
         
@@ -49,7 +49,7 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     let titleForTrackersEmptyLogo: UILabel = {
         let titleForTrackersEmptyLogo = UILabel()
         titleForTrackersEmptyLogo.font = UIFont.systemFont(ofSize: 12, weight: .medium)
-        titleForTrackersEmptyLogo.text = "Что будем отслеживать?"
+        titleForTrackersEmptyLogo.text = NSLocalizedString("trackers.titleForTrackersEmptyLogo", comment: "")
         titleForTrackersEmptyLogo.translatesAutoresizingMaskIntoConstraints = false
         return titleForTrackersEmptyLogo
     }()
@@ -60,6 +60,12 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         datePicker.preferredDatePickerStyle = .compact
         datePicker.locale = Locale(identifier: "de_CH")
         datePicker.addTarget(self, action: #selector(dateChanged), for: .valueChanged)
+        datePicker.backgroundColor = .datePicker
+        
+        datePicker.layer.masksToBounds = true
+        datePicker.overrideUserInterfaceStyle = .light
+        datePicker.tintColor = .black
+        datePicker.layer.cornerRadius = 8
         
         datePicker.translatesAutoresizingMaskIntoConstraints = false
         return datePicker
@@ -100,6 +106,23 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     
     private lazy var searchController = UISearchController(searchResultsController: nil)
     
+    private lazy var filtersButton: UIButton = {
+        let button = UIButton()
+        var configuration = UIButton.Configuration.filled()
+        configuration.baseBackgroundColor = .blueTracker
+        configuration.baseForegroundColor = .white
+        var attributeContainer = AttributeContainer()
+        attributeContainer.font = UIFont.systemFont(ofSize: 17, weight: .regular)
+        let localizedText = NSLocalizedString("filtersButton", comment: "")
+        configuration.attributedTitle = AttributedString(localizedText, attributes: attributeContainer)
+        configuration.background.cornerRadius = 16
+        
+        button.configuration = configuration
+        button.addTarget(self, action: #selector(filterButtonTapped), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
     // MARK: - Lifecycle Methods
     
     override func viewDidLoad() {
@@ -109,8 +132,19 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         trackerStore.delegate = self
         trackerCategoryStore.delegate = self
         trackerRecordStore.delegate = self
+        searchController.searchResultsUpdater = self
         
         loadInitialData()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        AnalyticsService.shared.report(event: .open, screen: .main)
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        AnalyticsService.shared.report(event: .close, screen: .main)
     }
     
     // MARK: - Private Methods
@@ -122,15 +156,14 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
     }
     
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = .systemBackground
         navigationItem.leftBarButtonItem = navBarItem
         navigationItem.searchController = searchController
-        view.backgroundColor = .white
         
         let datePickerBarButtonItem = UIBarButtonItem(customView: datePicker)
         navigationItem.rightBarButtonItem = datePickerBarButtonItem
         
-        title = "Трекеры"
+        title = NSLocalizedString("trackers.titleOfTab", comment: "")
         
         if let navigationBar = navigationController?.navigationBar {
             navigationBar.prefersLargeTitles = true
@@ -142,10 +175,11 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
             navigationBar.largeTitleTextAttributes = attributes
         }
         
-        searchController.searchBar.placeholder = "Поиск"
+        searchController.searchBar.placeholder = NSLocalizedString("trackers.searchController.placeholder", comment: "")
         
         view.addSubview(emptyLogoTextStackView)
         view.addSubview(collectionView)
+        view.addSubview(filtersButton)
         
         NSLayoutConstraint.activate([
             trackersEmptyLogo.widthAnchor.constraint(equalToConstant: 80),
@@ -158,10 +192,30 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
             collectionView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+            collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            
+            filtersButton.heightAnchor.constraint(equalToConstant: 50),
+            filtersButton.widthAnchor.constraint(equalToConstant: 114),
+            filtersButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            filtersButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16)
         ])
     }
     
+    private func updateTracker(_ tracker: Tracker, titleOfCategory: String) {
+        do {
+            var categoryCoreData = try trackerCategoryStore.fetchCategoryCoreData(with: titleOfCategory)
+            
+            if categoryCoreData == nil {
+                try trackerCategoryStore.addNewCategory(title: titleOfCategory)
+                categoryCoreData = try trackerCategoryStore.fetchCategoryCoreData(with: titleOfCategory)
+            }
+            
+            guard let category = categoryCoreData else { return }
+            try trackerStore.updateTracker(tracker, to: category)
+        } catch {
+            print("Ошибка при сохранении трекера: \(error)")
+        }
+    }
     
     private func addTracker(_ tracker: Tracker, titleOfCategory: String) {
         do {
@@ -179,8 +233,8 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         }
     }
     
-    
     private func trackerCompletion(id: UUID) {
+        AnalyticsService.shared.report(event: .click, screen: .main, item: .track)
         let dateOnly = Calendar.current.startOfDay(for: currentDate)
         let record = TrackerRecord(trackerId: id, date: dateOnly)
         
@@ -195,7 +249,6 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         }
     }
     
-    
     private func filterTrackersByDate() {
         let calendar = Calendar.current
         let weekDayNumber = calendar.component(.weekday, from: currentDate)
@@ -203,15 +256,37 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
             return
         }
         
+        let searchText = (searchController.searchBar.text ?? "").lowercased()
+        var hasTrackersOnSelectedDate = false
+        
         visibleCategories = categories.map { category in
             let filteredTrackers = category.trackers.filter { tracker in
-                tracker.schedule.contains(currentWeekDay)
+                guard tracker.schedule.contains(currentWeekDay) else { return false }
+                hasTrackersOnSelectedDate = true
+                
+                let matchesSearch = searchText.isEmpty || tracker.title.lowercased().contains(searchText)
+                guard matchesSearch else { return false }
+                
+                switch currentFilter {
+                case .all, .today:
+                    return true
+                case .completed:
+                    return completedTrackers.contains { record in
+                        record.trackerId == tracker.id && calendar.isDate(record.date, inSameDayAs: currentDate)
+                    }
+                case .uncompleted:
+                    return !completedTrackers.contains { record in
+                        record.trackerId == tracker.id && calendar.isDate(record.date, inSameDayAs: currentDate)
+                    }
+                }
             }
             return TrackerCategory(title: category.title, trackers: filteredTrackers)
         }.filter { !$0.trackers.isEmpty }
         
+        filtersButton.isHidden = !hasTrackersOnSelectedDate
+        
         collectionView.reloadData()
-        reloadPlaceholder()
+        reloadPlaceholder(hasTrackersOnSelectedDate: hasTrackersOnSelectedDate)
     }
     
     func getWeekDay(from systemDayNumber: Int) -> WeekDay? {
@@ -236,13 +311,19 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         trackerCompletion(id: tracker.id)
     }
     
-    private func reloadPlaceholder() {
-        if visibleCategories.isEmpty {
-            emptyLogoTextStackView.isHidden = false
-            collectionView.isHidden = true
-        } else {
+    private func reloadPlaceholder(hasTrackersOnSelectedDate: Bool) {
+        if !visibleCategories.isEmpty {
             emptyLogoTextStackView.isHidden = true
-            collectionView.isHidden = false
+            return
+        }
+        emptyLogoTextStackView.isHidden = false
+        
+        if hasTrackersOnSelectedDate {
+            trackersEmptyLogo.image = UIImage(resource: .nothingFound)
+            titleForTrackersEmptyLogo.text = "Ничего не найдено"
+        } else {
+            trackersEmptyLogo.image = UIImage(resource: .trackersEmptyLogo)
+            titleForTrackersEmptyLogo.text = "Что будем отслеживать?"
         }
     }
     
@@ -262,16 +343,65 @@ final class TrackersViewController: UIViewController, TrackerCellDelegate, Track
         present(vc, animated: true)
     }
     
+    private func deleteTracker(_ tracker: Tracker) {
+        do {
+            try trackerStore.deleteTracker(with: tracker.id)
+            try trackerRecordStore.deleteRecords(for: tracker.id)
+            filterTrackersByDate()
+        } catch {
+            print("Ошибка при удалении трекера: \(error)")
+        }
+    }
+    
+    private func editTracker(_ tracker: Tracker) {
+        let categoryTitle = categories.first { category in
+            category.trackers.contains { $0.id == tracker.id }
+        }?.title
+        
+        let completedCount = completedTrackers.filter { $0.trackerId == tracker.id }.count
+        
+        let editVC = EditHabitViewController(
+            tracker: tracker,
+            categoryTitle: categoryTitle,
+            completedDaysCount: completedCount
+        )
+        editVC.delegate = self
+        
+        present(editVC, animated: true)
+    }
+    
+    private func showDeleteConfirmation(for tracker: Tracker) {
+        let alert = UIAlertController(
+            title: nil, message: "Уверены ли вы, что хотите удалить трекер?", preferredStyle: .actionSheet
+        )
+        let delete = UIAlertAction(title: "Удалить", style: .destructive) { [weak self] _ in
+            self?.deleteTracker(tracker)
+        }
+        let cancel = UIAlertAction(title: "Отменить", style: .cancel)
+        
+        alert.addAction(delete)
+        alert.addAction(cancel)
+        present(alert, animated: true)
+    }
     
     // MARK: - Actions
     
     @objc private func plusButtonTapped() {
+        AnalyticsService.shared.report(event: .click, screen: .main, item: .addTrack)
         createNewHabitVC()
     }
     
     @objc private func dateChanged(_ sender: UIDatePicker) {
         self.currentDate = sender.date
         filterTrackersByDate()
+    }
+    
+    @objc private func filterButtonTapped() {
+        AnalyticsService.shared.report(event: .click, screen: .main, item: .filter)
+        let filtersVC = FiltersViewController()
+        filtersVC.delegate = self
+        filtersVC.selectedFilter = currentFilter // Передаем текущий фильтр
+        present(filtersVC, animated: true)
     }
 }
 
@@ -288,7 +418,7 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
         let isLastSection = section == visibleCategories.count - 1
-        return UIEdgeInsets(top: 0, left: 16, bottom: isLastSection ? 16 : 0, right: 16)
+        return UIEdgeInsets(top: 0, left: 16, bottom: isLastSection ? 80 : 16, right: 16)
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
@@ -384,6 +514,100 @@ extension TrackersViewController: TrackerStoreDelegate {
 extension TrackersViewController: TrackerRecordStoreDelegate {
     func didUpdateRecords() {
         completedTrackers = Set((try? trackerRecordStore.fetchRecords()) ?? [])
-        collectionView.reloadData()
+        filterTrackersByDate()
+    }
+}
+
+// MARK: - Search Controller Delegate
+
+extension TrackersViewController: UISearchResultsUpdating {
+    
+    func updateSearchResults(for searchController: UISearchController) {
+        filterTrackersByDate()
+    }
+}
+
+// MARK: - UICollectionViewDelegate
+
+extension TrackersViewController: UICollectionViewDelegate {
+    func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
+        let tracker = visibleCategories[indexPath.section].trackers[indexPath.item]
+        
+        return UIContextMenuConfiguration(identifier: indexPath as NSCopying,
+                                          previewProvider: nil) { [ weak self ] _ in
+            guard let self else { return nil }
+            
+            let editText = NSLocalizedString("contextMenu.edit", comment: "")
+            let deleteText = NSLocalizedString("contextMenu.delete", comment: "")
+            
+            let editAction = UIAction(title: editText) { _ in
+                AnalyticsService.shared.report(event: .click, screen: .main, item: .edit)
+                self.editTracker(tracker)
+            }
+            
+            let deleteAction = UIAction(title: deleteText, attributes: .destructive) { _ in
+                AnalyticsService.shared.report(event: .click, screen: .main, item: .delete)
+                self.showDeleteConfirmation(for: tracker)
+            }
+            
+            return UIMenu(children: [editAction, deleteAction])
+        }
+    }
+    
+    func collectionView(
+        _ collectionView: UICollectionView,
+        previewForHighlightingContextMenuWithConfiguration configuration: UIContextMenuConfiguration
+    ) -> UITargetedPreview? {
+        return makeTargetedPreview(for: configuration)
+    }
+    
+    func collectionView(
+        _ collectionView: UICollectionView,
+        previewForDismissingContextMenuWithConfiguration configuration: UIContextMenuConfiguration
+    ) -> UITargetedPreview? {
+        return makeTargetedPreview(for: configuration)
+    }
+    
+    private func makeTargetedPreview(for configuration: UIContextMenuConfiguration) -> UITargetedPreview? {
+        guard let indexPath = configuration.identifier as? IndexPath,
+              let cell = collectionView.cellForItem(at: indexPath) as? TrackerCollectionViewCell else {
+            return nil
+        }
+        
+        let parameters = UIPreviewParameters()
+        parameters.backgroundColor = .clear
+        
+        return UITargetedPreview(view: cell.cardView, parameters: parameters)
+    }
+    
+}
+
+extension TrackersViewController: EditHabitViewControllerDelegate {
+    func didUpdateTracker(_ tracker: Tracker, toCategory categoryTitle: String) {
+        updateTracker(tracker, titleOfCategory: categoryTitle)
+        filterTrackersByDate()
+    }
+}
+
+extension TrackersViewController: FiltersViewControllerDelegate {
+    func didSelectFilter(_ filter: TrackerFilter) {
+        print("2. Получили фильтр на главном экране: \(filter)")
+        if filter == .today {
+            currentFilter = .all
+            currentDate = Date()
+            datePicker.date = currentDate
+        } else {
+            currentFilter = filter
+        }
+        
+        let titleColor: UIColor = currentFilter.isActive ? .systemRed : .white
+        if var config = filtersButton.configuration {
+            config.baseForegroundColor = titleColor
+            filtersButton.configuration = config
+        } else {
+            filtersButton.setTitleColor(titleColor, for: .normal)
+        }
+        
+        filterTrackersByDate()
     }
 }

@@ -89,6 +89,33 @@ final class TrackerStore: NSObject {
         
     }
     
+    func deleteTracker(with id: UUID) throws {
+        let request = TrackerCoreData.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", id as CVarArg)
+        
+        let results = try context.fetch(request)
+        if let trackerCoreData = results.first {
+            context.delete(trackerCoreData)
+            try context.save()
+        }
+    }
+    
+    func updateTracker(_ tracker: Tracker, to category: TrackerCategoryCoreData) throws {
+        let request = TrackerCoreData.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", tracker.id as CVarArg)
+        
+        let results = try context.fetch(request)
+        guard let trackerCoreData = results.first else { return }
+        
+        trackerCoreData.title = tracker.title
+        trackerCoreData.emoji = tracker.emoji
+        trackerCoreData.colorHex = UIColorMarshalling.hexString(from: tracker.color)
+        trackerCoreData.schedule = tracker.schedule.map { $0.rawValue } as NSObject
+        trackerCoreData.category = category
+        
+        try context.save()
+    }
+    
 }
 
 extension TrackerStore: NSFetchedResultsControllerDelegate {

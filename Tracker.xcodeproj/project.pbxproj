@@ -12,6 +12,10 @@
 		002027C830BDC3810056CEDF /* CategoriesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002027C730BDC3810056CEDF /* CategoriesViewController.swift */; };
 		002027CA30BDC3940056CEDF /* NewCategoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002027C930BDC3940056CEDF /* NewCategoryViewController.swift */; };
 		002027CC30C067250056CEDF /* CategoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002027CB30C067250056CEDF /* CategoryCell.swift */; };
+		002027E330CB222C0056CEDF /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 002027E130CB222C0056CEDF /* Localizable.strings */; };
+		002027E730CB28F70056CEDF /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = 002027E530CB28F70056CEDF /* Localizable.stringsdict */; };
+		0020282330D03DF20056CEDF /* EditHabitViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0020282230D03DF20056CEDF /* EditHabitViewController.swift */; };
+		0020282730D065430056CEDF /* FiltersViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0020282630D065430056CEDF /* FiltersViewController.swift */; };
 		00283AA0308A86ED00B35034 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283A9F308A86ED00B35034 /* AppDelegate.swift */; };
 		00283AA2308A86ED00B35034 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283AA1308A86ED00B35034 /* SceneDelegate.swift */; };
 		00283AA4308A86ED00B35034 /* TrackersViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283AA3308A86ED00B35034 /* TrackersViewController.swift */; };
@@ -35,8 +39,24 @@
 		00283B5430ADC65200B35034 /* TrackerCategoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283B5330ADC65200B35034 /* TrackerCategoryStore.swift */; };
 		00283B5630ADC66900B35034 /* TrackerRecordStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283B5530ADC66900B35034 /* TrackerRecordStore.swift */; };
 		00283B5830AF747400B35034 /* UIColorMarshalling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00283B5730AF747400B35034 /* UIColorMarshalling.swift */; };
+		00AC748A30D1AD1D00DDE9E3 /* TrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AC748930D1AD1D00DDE9E3 /* TrackerTests.swift */; };
+		00AC749230D1AD7A00DDE9E3 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 00AC749130D1AD7A00DDE9E3 /* SnapshotTesting */; };
+		00AC749530D1C9F000DDE9E3 /* AppMetricaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 00AC749430D1C9F000DDE9E3 /* AppMetricaCore */; };
+		00AC749730D1CAA700DDE9E3 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AC749630D1CAA700DDE9E3 /* AnalyticsService.swift */; };
+		00AC749A30D1CF5A00DDE9E3 /* StatisticsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AC749930D1CF5A00DDE9E3 /* StatisticsCard.swift */; };
+		00AC749C30D1CFE500DDE9E3 /* StatisticsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AC749B30D1CFE500DDE9E3 /* StatisticsViewController.swift */; };
 		00FAD2F630B036380037B91B /* DataBaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00FAD2F530B036380037B91B /* DataBaseStore.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		00AC748B30D1AD1D00DDE9E3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00283A94308A86ED00B35034 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00283A9B308A86ED00B35034;
+			remoteInfo = Tracker;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		0020279F30BD72F10056CEDF /* OnboardingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
@@ -44,6 +64,12 @@
 		002027C730BDC3810056CEDF /* CategoriesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesViewController.swift; sourceTree = "<group>"; };
 		002027C930BDC3940056CEDF /* NewCategoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewCategoryViewController.swift; sourceTree = "<group>"; };
 		002027CB30C067250056CEDF /* CategoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCell.swift; sourceTree = "<group>"; };
+		002027E230CB222C0056CEDF /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		002027E430CB223E0056CEDF /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		002027E630CB28F70056CEDF /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		002027E830CB29130056CEDF /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ru; path = ru.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		0020282230D03DF20056CEDF /* EditHabitViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditHabitViewController.swift; sourceTree = "<group>"; };
+		0020282630D065430056CEDF /* FiltersViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltersViewController.swift; sourceTree = "<group>"; };
 		00283A9C308A86ED00B35034 /* Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		00283A9F308A86ED00B35034 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		00283AA1308A86ED00B35034 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -69,6 +95,11 @@
 		00283B5330ADC65200B35034 /* TrackerCategoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerCategoryStore.swift; sourceTree = "<group>"; };
 		00283B5530ADC66900B35034 /* TrackerRecordStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerRecordStore.swift; sourceTree = "<group>"; };
 		00283B5730AF747400B35034 /* UIColorMarshalling.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIColorMarshalling.swift; sourceTree = "<group>"; };
+		00AC748730D1AD1D00DDE9E3 /* TrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		00AC748930D1AD1D00DDE9E3 /* TrackerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerTests.swift; sourceTree = "<group>"; };
+		00AC749630D1CAA700DDE9E3 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
+		00AC749930D1CF5A00DDE9E3 /* StatisticsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCard.swift; sourceTree = "<group>"; };
+		00AC749B30D1CFE500DDE9E3 /* StatisticsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewController.swift; sourceTree = "<group>"; };
 		00FAD2F530B036380037B91B /* DataBaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBaseStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -77,6 +108,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00AC749530D1C9F000DDE9E3 /* AppMetricaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00AC748430D1AD1D00DDE9E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00AC749230D1AD7A00DDE9E3 /* SnapshotTesting in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -102,10 +142,19 @@
 			path = Categories;
 			sourceTree = "<group>";
 		};
+		0020282430D064F90056CEDF /* Filters */ = {
+			isa = PBXGroup;
+			children = (
+				0020282630D065430056CEDF /* FiltersViewController.swift */,
+			);
+			path = Filters;
+			sourceTree = "<group>";
+		};
 		00283A93308A86ED00B35034 = {
 			isa = PBXGroup;
 			children = (
 				00283A9E308A86ED00B35034 /* Tracker */,
+				00AC748830D1AD1D00DDE9E3 /* TrackerTests */,
 				00283A9D308A86ED00B35034 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -114,6 +163,7 @@
 			isa = PBXGroup;
 			children = (
 				00283A9C308A86ED00B35034 /* Tracker.app */,
+				00AC748730D1AD1D00DDE9E3 /* TrackerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -141,6 +191,7 @@
 				00283B0030973FA000B35034 /* TrackerCategory.swift */,
 				00283B0230973FB200B35034 /* TrackerRecord.swift */,
 				00283B4230A9DC6200B35034 /* CoreDataModels.xcdatamodeld */,
+				00AC749630D1CAA700DDE9E3 /* AnalyticsService.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -158,6 +209,7 @@
 		00283B0F30A0932500B35034 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				00AC749830D1CF3D00DDE9E3 /* Statistic */,
 				00283B1230A0938D00B35034 /* Schedule */,
 				00283B1130A0936100B35034 /* TrackerCreation */,
 				00283B1030A0933700B35034 /* Trackers */,
@@ -171,6 +223,7 @@
 				00283AA3308A86ED00B35034 /* TrackersViewController.swift */,
 				00283B0A309E1E2E00B35034 /* TrackerCollectionViewCell.swift */,
 				00283B0C309FA27B00B35034 /* TrackerSectionHeaderView.swift */,
+				0020282430D064F90056CEDF /* Filters */,
 			);
 			path = Trackers;
 			sourceTree = "<group>";
@@ -181,6 +234,7 @@
 				00283B043097906200B35034 /* TrackersCreationViewController.swift */,
 				00283B0630979F8500B35034 /* NewHabitViewController.swift */,
 				00283B3E30A7755B00B35034 /* ColorCollectionViewCell.swift */,
+				0020282230D03DF20056CEDF /* EditHabitViewController.swift */,
 			);
 			path = TrackerCreation;
 			sourceTree = "<group>";
@@ -209,6 +263,8 @@
 				00283AA8308A86EF00B35034 /* Assets.xcassets */,
 				00283B3C30A7524200B35034 /* UIColorExtension.swift */,
 				00283B5730AF747400B35034 /* UIColorMarshalling.swift */,
+				002027E130CB222C0056CEDF /* Localizable.strings */,
+				002027E530CB28F70056CEDF /* Localizable.stringsdict */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -222,6 +278,23 @@
 				00FAD2F530B036380037B91B /* DataBaseStore.swift */,
 			);
 			path = Store;
+			sourceTree = "<group>";
+		};
+		00AC748830D1AD1D00DDE9E3 /* TrackerTests */ = {
+			isa = PBXGroup;
+			children = (
+				00AC748930D1AD1D00DDE9E3 /* TrackerTests.swift */,
+			);
+			path = TrackerTests;
+			sourceTree = "<group>";
+		};
+		00AC749830D1CF3D00DDE9E3 /* Statistic */ = {
+			isa = PBXGroup;
+			children = (
+				00AC749930D1CF5A00DDE9E3 /* StatisticsCard.swift */,
+				00AC749B30D1CFE500DDE9E3 /* StatisticsViewController.swift */,
+			);
+			path = Statistic;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -240,9 +313,33 @@
 			dependencies = (
 			);
 			name = Tracker;
+			packageProductDependencies = (
+				00AC749430D1C9F000DDE9E3 /* AppMetricaCore */,
+			);
 			productName = Tracker;
 			productReference = 00283A9C308A86ED00B35034 /* Tracker.app */;
 			productType = "com.apple.product-type.application";
+		};
+		00AC748630D1AD1D00DDE9E3 /* TrackerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00AC748D30D1AD1D00DDE9E3 /* Build configuration list for PBXNativeTarget "TrackerTests" */;
+			buildPhases = (
+				00AC748330D1AD1D00DDE9E3 /* Sources */,
+				00AC748430D1AD1D00DDE9E3 /* Frameworks */,
+				00AC748530D1AD1D00DDE9E3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				00AC748C30D1AD1D00DDE9E3 /* PBXTargetDependency */,
+			);
+			name = TrackerTests;
+			packageProductDependencies = (
+				00AC749130D1AD7A00DDE9E3 /* SnapshotTesting */,
+			);
+			productName = TrackerTests;
+			productReference = 00AC748730D1AD1D00DDE9E3 /* TrackerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -257,6 +354,10 @@
 					00283A9B308A86ED00B35034 = {
 						CreatedOnToolsVersion = 15.3;
 					};
+					00AC748630D1AD1D00DDE9E3 = {
+						CreatedOnToolsVersion = 15.3;
+						TestTargetID = 00283A9B308A86ED00B35034;
+					};
 				};
 			};
 			buildConfigurationList = 00283A97308A86ED00B35034 /* Build configuration list for PBXProject "Tracker" */;
@@ -266,13 +367,19 @@
 			knownRegions = (
 				en,
 				Base,
+				ru,
 			);
 			mainGroup = 00283A93308A86ED00B35034;
+			packageReferences = (
+				00AC749030D1AD7A00DDE9E3 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+				00AC749330D1C9F000DDE9E3 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */,
+			);
 			productRefGroup = 00283A9D308A86ED00B35034 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				00283A9B308A86ED00B35034 /* Tracker */,
+				00AC748630D1AD1D00DDE9E3 /* TrackerTests */,
 			);
 		};
 /* End PBXProject section */
@@ -283,6 +390,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				00283AA9308A86EF00B35034 /* Assets.xcassets in Resources */,
+				002027E330CB222C0056CEDF /* Localizable.strings in Resources */,
+				002027E730CB28F70056CEDF /* Localizable.stringsdict in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00AC748530D1AD1D00DDE9E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -297,8 +413,10 @@
 				00283AFF30973F8F00B35034 /* Tracker.swift in Sources */,
 				002027C630BDC36F0056CEDF /* CategoriesViewModel.swift in Sources */,
 				002027CC30C067250056CEDF /* CategoryCell.swift in Sources */,
+				0020282730D065430056CEDF /* FiltersViewController.swift in Sources */,
 				00283B5230ADC62F00B35034 /* TrackerStore.swift in Sources */,
 				00283B0B309E1E2E00B35034 /* TrackerCollectionViewCell.swift in Sources */,
+				00AC749730D1CAA700DDE9E3 /* AnalyticsService.swift in Sources */,
 				00283B053097906200B35034 /* TrackersCreationViewController.swift in Sources */,
 				00283B4430A9DC6200B35034 /* CoreDataModels.xcdatamodeld in Sources */,
 				00283B0330973FB200B35034 /* TrackerRecord.swift in Sources */,
@@ -306,6 +424,8 @@
 				00283B0D309FA27B00B35034 /* TrackerSectionHeaderView.swift in Sources */,
 				002027CA30BDC3940056CEDF /* NewCategoryViewController.swift in Sources */,
 				00FAD2F630B036380037B91B /* DataBaseStore.swift in Sources */,
+				00AC749A30D1CF5A00DDE9E3 /* StatisticsCard.swift in Sources */,
+				0020282330D03DF20056CEDF /* EditHabitViewController.swift in Sources */,
 				00283AB6308E46A000B35034 /* Asset.swift in Sources */,
 				002027C830BDC3810056CEDF /* CategoriesViewController.swift in Sources */,
 				00283AA4308A86ED00B35034 /* TrackersViewController.swift in Sources */,
@@ -316,6 +436,7 @@
 				00283AA0308A86ED00B35034 /* AppDelegate.swift in Sources */,
 				00283B3D30A7524200B35034 /* UIColorExtension.swift in Sources */,
 				00283B5630ADC66900B35034 /* TrackerRecordStore.swift in Sources */,
+				00AC749C30D1CFE500DDE9E3 /* StatisticsViewController.swift in Sources */,
 				002027A130BD72F10056CEDF /* OnboardingViewController.swift in Sources */,
 				00283B5430ADC65200B35034 /* TrackerCategoryStore.swift in Sources */,
 				00283B09309B9E6200B35034 /* ScheduleViewController.swift in Sources */,
@@ -324,7 +445,44 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		00AC748330D1AD1D00DDE9E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00AC748A30D1AD1D00DDE9E3 /* TrackerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		00AC748C30D1AD1D00DDE9E3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00283A9B308A86ED00B35034 /* Tracker */;
+			targetProxy = 00AC748B30D1AD1D00DDE9E3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		002027E130CB222C0056CEDF /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				002027E230CB222C0056CEDF /* en */,
+				002027E430CB223E0056CEDF /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		002027E530CB28F70056CEDF /* Localizable.stringsdict */ = {
+			isa = PBXVariantGroup;
+			children = (
+				002027E630CB28F70056CEDF /* en */,
+				002027E830CB29130056CEDF /* ru */,
+			);
+			name = Localizable.stringsdict;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		00283AAE308A86EF00B35034 /* Debug */ = {
@@ -502,6 +660,42 @@
 			};
 			name = Release;
 		};
+		00AC748E30D1AD1D00DDE9E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZAJJTLHRZS;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.AOKyouknow.TrackerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tracker";
+			};
+			name = Debug;
+		};
+		00AC748F30D1AD1D00DDE9E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZAJJTLHRZS;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.AOKyouknow.TrackerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tracker";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -523,7 +717,48 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		00AC748D30D1AD1D00DDE9E3 /* Build configuration list for PBXNativeTarget "TrackerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00AC748E30D1AD1D00DDE9E3 /* Debug */,
+				00AC748F30D1AD1D00DDE9E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		00AC749030D1AD7A00DDE9E3 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.19.7;
+			};
+		};
+		00AC749330D1C9F000DDE9E3 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/appmetrica/appmetrica-sdk-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		00AC749130D1AD7A00DDE9E3 /* SnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 00AC749030D1AD7A00DDE9E3 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTesting;
+		};
+		00AC749430D1C9F000DDE9E3 /* AppMetricaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 00AC749330D1C9F000DDE9E3 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */;
+			productName = AppMetricaCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		00283B4230A9DC6200B35034 /* CoreDataModels.xcdatamodeld */ = {

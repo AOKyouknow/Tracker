@@ -16,7 +16,7 @@ final class ScheduleViewController: UIViewController {
     // MARK: - UI Elements
     private lazy var titleLabel: UILabel = {
         let title = UILabel()
-        title.text = "Расписание"
+        title.text = NSLocalizedString("newHabit.table.schedule", comment: "")
         title.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         
         title.translatesAutoresizingMaskIntoConstraints = false
@@ -30,6 +30,7 @@ final class ScheduleViewController: UIViewController {
         table.layer.cornerRadius = 16
         table.clipsToBounds = true
         table.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+        table.separatorColor = UIColor(resource: .inset)
         table.translatesAutoresizingMaskIntoConstraints = false
         return table
     }()
@@ -38,12 +39,13 @@ final class ScheduleViewController: UIViewController {
         let button = UIButton()
         var configuration = UIButton.Configuration.filled()
         configuration.baseBackgroundColor = .blackTracker
-        configuration.baseForegroundColor = .white
+        configuration.baseForegroundColor = .systemBackground
         configuration.background.cornerRadius = 16
         
         var attributes = AttributeContainer()
         attributes.font = UIFont.systemFont(ofSize: 16, weight: .medium)
-        configuration.attributedTitle = AttributedString("Готово", attributes: attributes)
+        let readyText = NSLocalizedString("newCategory.doneButton", comment: "")
+        configuration.attributedTitle = AttributedString(readyText, attributes: attributes)
         button.addTarget(self, action: #selector(readyDidTapped), for: .touchUpInside)
         
         button.configuration = configuration
@@ -59,7 +61,7 @@ final class ScheduleViewController: UIViewController {
     
     // MARK: - Private Methods
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = .systemBackground
         [tableView, titleLabel, readyButton].forEach({view.addSubview($0)})
         
         NSLayoutConstraint.activate([
@@ -107,10 +109,10 @@ extension ScheduleViewController: UITableViewDataSource {
         let currentDay = WeekDay.allCases[indexPath.row]
         
         var backConfig = UIBackgroundConfiguration.clear()
-        backConfig.backgroundColor = .backgroundGray.withAlphaComponent(0.3)
+        backConfig.backgroundColor = .backgroundGray
         
         var configuration = cell.defaultContentConfiguration()
-        configuration.text = currentDay.rawValue
+        configuration.text = currentDay.localizedName
         configuration.textProperties.color = .blackTracker
         configuration.textProperties.font = UIFont.systemFont(ofSize: 17, weight: .regular)
         cell.contentConfiguration = configuration
@@ -125,6 +127,9 @@ extension ScheduleViewController: UITableViewDataSource {
         switchView.tag = indexPath.row
         switchView.addTarget(self, action: #selector(switchChanged), for: .valueChanged)
         switchView.onTintColor = .blueTracker
+        switchView.backgroundColor = UIColor(red: 230/255, green: 232/255, blue: 235/255, alpha: 1.0)
+        switchView.layer.cornerRadius = switchView.frame.height / 2
+        switchView.clipsToBounds = true
         
         switchView.isOn = selectedDays.contains(currentDay) // проверка
         cell.accessoryView = switchView
@@ -148,5 +153,5 @@ extension ScheduleViewController: UITableViewDelegate {
             cell.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
         }
     }
-
+    
 }

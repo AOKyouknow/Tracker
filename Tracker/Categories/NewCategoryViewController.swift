@@ -15,7 +15,7 @@ final class NewCategoryViewController: UIViewController {
     // MARK: - UI Elements
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Новая категория"
+        label.text = NSLocalizedString("newCategory.titleLabel", comment: "")
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.textAlignment = .center
         label.translatesAutoresizingMaskIntoConstraints = false
@@ -24,7 +24,7 @@ final class NewCategoryViewController: UIViewController {
     
     private lazy var textField: UITextField = {
         let field = UITextField()
-        field.placeholder = "Введите название категории"
+        field.placeholder = NSLocalizedString("newCategory.textField", comment: "")
         field.backgroundColor = UIColor(resource: .backgroundGray).withAlphaComponent(0.3)
         field.layer.cornerRadius = 16
         field.font = .systemFont(ofSize: 17, weight: .regular)
@@ -42,7 +42,7 @@ final class NewCategoryViewController: UIViewController {
     
     private lazy var doneButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("Готово", for: .normal)
+        button.setTitle(NSLocalizedString("newCategory.doneButton", comment: ""), for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
         button.backgroundColor = UIColor(resource: .grayTracker)

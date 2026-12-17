@@ -51,7 +51,7 @@ class CategoryCell: UITableViewCell {
     // MARK: - Private Methods
     private func setupUI() {
         selectionStyle = .none
-        backgroundColor = UIColor(resource: .backgroundGray).withAlphaComponent(0.3)
+        backgroundColor = UIColor(resource: .backgroundGray)
         
         contentView.addSubview(titleLabel)
         contentView.addSubview(checkmarkImageView)

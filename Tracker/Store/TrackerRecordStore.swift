@@ -77,6 +77,25 @@ final class TrackerRecordStore: NSObject {
         }
         return Set(records)
     }
+    
+    func deleteRecords(for trackerId: UUID) throws {
+        let request = TrackerRecordCoreData.fetchRequest()
+        request.predicate = NSPredicate(format: "trackerId == %@", trackerId as CVarArg)
+        
+        let records = try context.fetch(request)
+        for record in records {
+            context.delete(record)
+        }
+        
+        if !records.isEmpty {
+            try context.save()
+        }
+    }
+    
+    func fetchAllRecordsCount() -> Int {
+        let request = TrackerRecordCoreData.fetchRequest()
+        return (try? context.count(for: request)) ?? 0
+    }
 }
 
 extension TrackerRecordStore: NSFetchedResultsControllerDelegate {

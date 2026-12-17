@@ -25,7 +25,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
     
     private lazy var titleLabel: UILabel = {
         let title = UILabel()
-        title.text = "Новая привычка"
+        title.text = NSLocalizedString("newHabit.titleLabel", comment: "")
         title.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         
         title.translatesAutoresizingMaskIntoConstraints = false
@@ -34,10 +34,10 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
     
     private lazy var textField: UITextField = {
         let textField = UITextField()
-        textField.placeholder = "Введите название трекера"
+        textField.placeholder = NSLocalizedString("newHabit.textField.placeholder", comment: "")
         textField.layer.cornerRadius = 16
         textField.borderStyle = .none
-        textField.backgroundColor = .backgroundGray.withAlphaComponent(0.3)
+        textField.backgroundColor = .backgroundGray
         let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 0))
         textField.leftView = paddingView
         textField.leftViewMode = .always
@@ -53,6 +53,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         table.dataSource = self
         table.layer.cornerRadius = 16
         table.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+        table.separatorColor = UIColor(resource: .inset)
         table.translatesAutoresizingMaskIntoConstraints = false
         return table
     }()
@@ -62,7 +63,8 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         var configuration = UIButton.Configuration.plain()
         var attributeContainer = AttributeContainer()
         attributeContainer.font = UIFont.systemFont(ofSize: 16, weight: .medium)
-        configuration.attributedTitle = AttributedString("Отмена", attributes: attributeContainer)
+        let cancelText = NSLocalizedString("newHabit.cancelButton", comment: "")
+        configuration.attributedTitle = AttributedString(cancelText, attributes: attributeContainer)
         configuration.baseForegroundColor = .redForCancelButton
         configuration.background.cornerRadius = 16
         configuration.background.strokeColor = .redForCancelButton
@@ -78,12 +80,13 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         let button = UIButton()
         var configuration = UIButton.Configuration.filled()
         configuration.baseBackgroundColor = .grayTracker
-        configuration.baseForegroundColor = .white
+        configuration.baseForegroundColor = .systemBackground
         configuration.background.cornerRadius = 16
         
         var attributeContainer = AttributeContainer()
         attributeContainer.font = UIFont.systemFont(ofSize: 16, weight: .medium)
-        configuration.attributedTitle = AttributedString("Создать", attributes: attributeContainer)
+        let createText = NSLocalizedString("newHabit.createButton", comment: "")
+        configuration.attributedTitle = AttributedString(createText, attributes: attributeContainer)
         
         button.configuration = configuration
         button.addTarget(self, action: #selector(createButtonTapped), for: .touchUpInside)
@@ -154,7 +157,7 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
     //MARK: - Methods
     
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = .systemBackground
         
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)
@@ -195,7 +198,6 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
             contentView.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
             contentView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
             contentView.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
-            //почему такие рамки я использовал????
             
             buttonStackView.topAnchor.constraint(equalTo: colorsCollectionView.bottomAnchor, constant: 40),
             buttonStackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -16),
@@ -229,7 +231,6 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         updateCreateButtonState()
     }
     
-    
     private func updateCreateButtonState() {
         let trimmedText = textField.text?.trimmingCharacters(in: .whitespaces) ?? ""
         let isFormValid = !trimmedText.isEmpty && !savedDays.isEmpty && selectedEmoji != nil && selectedColor != nil
@@ -262,13 +263,14 @@ final class NewHabitViewController: UIViewController, ScheduleViewControllerDele
         
         let newTracker = Tracker(
             id: UUID(),
-            title: trackerName.isEmpty ? "Без названия" : trackerName,
+            title: trackerName,
             color: selectedColor,
             emoji: selectedEmoji,
             schedule: finalSchedule
         )
         
-        delegate?.didCreateTracker(newTracker, toCategory: selectedCategory ?? "Без категории")
+        let withoutCategoryText = NSLocalizedString("newHabit.noCategory", comment: "")
+        delegate?.didCreateTracker(newTracker, toCategory: selectedCategory ?? withoutCategoryText)
         dismiss(animated: true)
     }
     
@@ -313,7 +315,7 @@ extension NewHabitViewController: UITableViewDataSource {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
         
         var background = UIBackgroundConfiguration.clear()
-        background.backgroundColor = .backgroundGray.withAlphaComponent(0.3)
+        background.backgroundColor = .backgroundGray
         cell.backgroundConfiguration = background
         
         var configuration = UIListContentConfiguration.subtitleCell()
@@ -325,16 +327,19 @@ extension NewHabitViewController: UITableViewDataSource {
         
         configuration.imageToTextPadding = 2
         
+        let categoryText = NSLocalizedString("newHabit.table.category", comment: "")
+        let scheduleText = NSLocalizedString("newHabit.table.schedule", comment: "")
+        let everyDayText = NSLocalizedString("newHabit.table.everyDay", comment: "")
         if indexPath.row == 0 {
-            configuration.text = "Категория"
+            configuration.text = categoryText
             configuration.secondaryText = selectedCategory // !!!!!
         } else {
-            configuration.text = "Расписание"
+            configuration.text = scheduleText
             if savedDays.isEmpty {
                 configuration.secondaryText = nil
             } else if
                 Set(WeekDay.allCases).isSubset(of: savedDays) {
-                configuration.secondaryText = "Каждый день"
+                configuration.secondaryText = everyDayText
             } else {
                 let shortNames = WeekDay.allCases
                     .filter({savedDays.contains($0)})
@@ -344,7 +349,6 @@ extension NewHabitViewController: UITableViewDataSource {
         }
         
         cell.contentConfiguration = configuration
-        
         
         cell.accessoryType = .disclosureIndicator
         cell.selectionStyle = .none
@@ -359,10 +363,6 @@ extension NewHabitViewController: UITableViewDataSource {
         75
     }
 }
-
-
-
-
 
 // MARK: - UICollectionViewDataSource
 
@@ -422,7 +422,7 @@ extension NewHabitViewController: UICollectionViewDataSource {
             let view = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "headerColors", for: indexPath) as? UICollectionViewListCell ?? UICollectionViewListCell()
             
             var configuration = UIListContentConfiguration.plainHeader()
-            configuration.text = "Цвет"
+            configuration.text = NSLocalizedString("newHabit.headerColors", comment: "")
             configuration.textProperties.color = .blackTracker
             configuration.textProperties.font = UIFont.systemFont(ofSize: 19, weight: .bold)
             configuration.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 28, bottom: 0, trailing: 0)
@@ -432,10 +432,7 @@ extension NewHabitViewController: UICollectionViewDataSource {
             return view
         }
     }
-    
-    
 }
-
 
 // MARK: - UICollectionViewDelegateFlowLayout
 
@@ -455,8 +452,6 @@ extension NewHabitViewController: UICollectionViewDelegateFlowLayout {
         return CGSize(width: place, height: place)
     }
     
-    
-    
     func collectionView(
         _ collectionView: UICollectionView,
         layout collectionViewLayout: UICollectionViewLayout,
@@ -465,8 +460,6 @@ extension NewHabitViewController: UICollectionViewDelegateFlowLayout {
         return UIEdgeInsets(top: 31, left: 29, bottom: 31, right: 29)
     }
     
-    
-    
     func collectionView(
         _ collectionView: UICollectionView,
         layout collectionViewLayout: UICollectionViewLayout,
@@ -474,8 +467,6 @@ extension NewHabitViewController: UICollectionViewDelegateFlowLayout {
     ) -> CGSize {
         return CGSize(width: collectionView.frame.width, height: 18)
     }
-    
-    
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         switch collectionView {
